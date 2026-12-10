@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07060b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Laptopsegéd">
+<title>Laptopsegéd</title>
+<meta name="claude:search" content="Egyszerű magyar nyelvű segéd egy gamer laptop személyes megvásárlásához egy mobilszolgáltató üzletében. Beírod a gép nevét, cikkszámát vagy videókártyáját, és nagy, színes ítéletet ad: vedd meg, csak B-terv vagy ne vedd meg. Van benne top 5 lista, kérdéssor az eladóhoz és egy kérdezz-felelek rész. Sötét, üveghatású, fényes, animált mobil app kinézet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07060b;--ink:#f6f3fa;--mut:rgba(246,243,250,.68);--dim:rgba(246,243,250,.46);--line:rgba(255,255,255,.12);--warm:#ff7a3d;--hot:#ff3d7f;--cool:#4d7cff;--cyan:#39d0ff;--top:#4ade80;--ok:#fbbf24;--pricey:#60a5fa;--weak:#fb923c;--no:#ff4d6d;--ask:#c4b5fd;--vc:var(--cyan)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:-30%;z-index:-2;background:radial-gradient(38% 32% at 22% 28%,rgba(255,122,61,.55),transparent 70%),radial-gradient(34% 30% at 78% 22%,rgba(255,61,127,.42),transparent 70%),radial-gradient(42% 38% at 70% 78%,rgba(77,124,255,.5),transparent 70%),radial-gradient(30% 28% at 20% 82%,rgba(57,208,255,.32),transparent 70%);filter:blur(40px) saturate(120%);animation:drift 38s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes drift{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(4%,-3%,0) rotate(8deg)}100%{transform:translate3d(-3%,4%,0) rotate(-6deg)}}
+.wrap{max-width:620px;margin:0 auto;padding:22px 16px 120px}
+header{display:flex;align-items:center;gap:12px;margin:4px 2px 18px}
+.logo{width:42px;height:42px;border-radius:13px;flex:none;background:conic-gradient(from 200deg,var(--warm),var(--hot),var(--cool),var(--cyan),var(--warm));box-shadow:0 0 28px rgba(255,122,61,.45),inset 0 1px 0 rgba(255,255,255,.5);display:grid;place-items:center}
+.logo svg{width:24px;height:24px}
+header h1{font:800 22px/1.1 "Inter Tight",Inter,sans-serif;margin:0;letter-spacing:-.01em}
+header p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.glass{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 24px 60px rgba(0,0,0,.42);padding:20px}
+.view>*+*,#toplist>*+*{margin-top:16px}
+h2{font:800 30px/1.08 "Inter Tight",Inter,sans-serif;margin:0 0 6px;letter-spacing:-.015em;text-wrap:balance}
+h3{font:700 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 16px}
+.view{display:none;animation:rise .5s cubic-bezier(.2,.8,.2,1)}
+.view.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+label.big{display:block;font-weight:600;margin-bottom:8px}
+textarea,input[type=text]{width:100%;font:500 19px/1.4 Inter,sans-serif;color:var(--ink);background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px;outline:none;resize:vertical;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:84px}
+textarea:focus,input[type=text]:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(57,208,255,.18)}
+textarea::placeholder{color:var(--dim)}
+.btn{appearance:none;border:0;cursor:pointer;font:700 18px/1 Inter,sans-serif;color:#120a10;min-height:56px;padding:0 22px;border-radius:16px;background:linear-gradient(100deg,var(--warm),var(--hot) 55%,#b46bff);box-shadow:0 10px 30px rgba(255,61,127,.35),inset 0 1px 0 rgba(255,255,255,.5);display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,filter .2s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.chip:focus-visible,.ghost:focus-visible,nav a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.btn.full{width:100%;margin-top:12px}
+.ghost{appearance:none;cursor:pointer;font:600 16px/1.2 Inter,sans-serif;color:var(--ink);min-height:48px;padding:0 16px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.ghost svg,.btn svg{width:20px;height:20px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{appearance:none;cursor:pointer;font:600 15px/1 Inter,sans-serif;color:var(--ink);min-height:44px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.chip:active{background:rgba(255,255,255,.16)}
+.hint{color:var(--dim);font-size:14px;margin:10px 2px 0}
+#res:empty{display:none}
+.verdict{--vc:var(--cyan);border-color:color-mix(in srgb,var(--vc) 45%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px color-mix(in srgb,var(--vc) 20%,transparent),0 30px 80px color-mix(in srgb,var(--vc) 22%,transparent);animation:pop .55s cubic-bezier(.2,1.3,.3,1)}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.vtop{display:flex;gap:16px;align-items:center}
+.vicon{width:76px;height:76px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--vc) 75%,white),var(--vc) 55%,color-mix(in srgb,var(--vc) 50%,black));box-shadow:0 0 40px color-mix(in srgb,var(--vc) 60%,transparent),inset 0 2px 0 rgba(255,255,255,.5)}
+.vicon svg{width:40px;height:40px}
+.vhead{font:800 30px/1.08 "Inter Tight",Inter,sans-serif;margin:0;color:var(--vc);text-wrap:balance}
+.vsub{margin:4px 0 0;color:var(--mut);font-size:15px}
+.vbody{margin:16px 0 0;font-size:18px}
+.warnbox{margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(255,77,109,.12);border:1px solid rgba(255,77,109,.4);font-weight:600}
+.warnbox.soft{background:rgba(251,191,36,.10);border-color:rgba(251,191,36,.38)}
+.specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:16px 0 0;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.28);font-size:16px}
+.specs dt{color:var(--dim)}
+.specs dd{margin:0;font-weight:600}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-top:14px}
+.diff{font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.diff.up{background:rgba(255,77,109,.16);color:#ff8fa3}.diff.down{background:rgba(74,222,128,.14);color:#86efac}
+.asks{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.asks li{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.asks li b{display:block;font-size:13px;color:var(--dim);font-weight:600;margin-bottom:2px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{appearance:none;text-align:left;cursor:pointer;color:var(--ink);font:inherit;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.opt small{grid-column:1/-1;color:var(--mut);font-size:14px}
+.pill{font:700 13px/1 Inter,sans-serif;padding:7px 10px;border-radius:999px;white-space:nowrap;color:#0b0710;background:var(--pc,var(--cyan))}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ladder{display:grid;gap:10px;margin-top:14px}
+.lrow{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;align-items:center}
+.lrow span{font-weight:700;font-size:15px;white-space:nowrap}
+.track{position:relative;height:34px;border-radius:12px;background:rgba(255,255,255,.06);overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 35%,transparent),var(--pc));box-shadow:0 0 22px color-mix(in srgb,var(--pc) 50%,transparent);transform-origin:left;}
+.track em{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:700 13px/1 Inter,sans-serif;font-style:normal;color:var(--ink);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rank{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.num{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font:800 24px/1 "Inter Tight",sans-serif;color:#0b0710;background:linear-gradient(140deg,var(--warm),var(--hot));box-shadow:0 8px 24px rgba(255,61,127,.35)}
+.rank.b .num{background:linear-gradient(140deg,var(--ok),var(--warm))}
+.code{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font:700 17px/1 ui-monospace,Consolas,monospace;padding:9px 12px;border-radius:12px;background:rgba(0,0,0,.35);border:1px dashed rgba(255,255,255,.28);color:#fff;cursor:pointer}
+.code svg{width:16px;height:16px;opacity:.7}
+.why{margin:10px 0 0}
+.watch{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.32);font-size:16px}
+.watch.red{background:rgba(255,77,109,.1);border-color:rgba(255,77,109,.38)}
+details{margin-top:16px}
+summary{cursor:pointer;font:700 18px/1.3 "Inter Tight",sans-serif;padding:6px 0;list-style:none;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin-left:auto;transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg)}
+.mini{display:grid;gap:8px;margin-top:10px}
+.mini div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.mini small{color:var(--mut);font-size:14px;grid-column:1/-1}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:16px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line);transition:background .25s,border-color .25s}
+.step.done{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.35)}
+.tick{appearance:none;cursor:pointer;width:34px;height:34px;margin:2px 0 0;border-radius:11px;border:2px solid rgba(255,255,255,.35);background:transparent;display:grid;place-items:center}
+.tick:checked{background:var(--top);border-color:var(--top)}
+.tick:checked::after{content:"";width:9px;height:16px;border:solid #06240f;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.say{font:700 19px/1.35 "Inter Tight",Inter,sans-serif;margin:0}
+.good,.bad,.mid{margin:8px 0 0;font-size:16px;padding-left:22px;position:relative}
+.good::before,.bad::before,.mid::before{content:"";position:absolute;left:2px;top:.45em;width:11px;height:11px;border-radius:50%}
+.good::before{background:var(--top)}.mid::before{background:var(--ok)}.bad::before{background:var(--no)}
+.trap{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.trap li{padding-left:28px;position:relative}
+.trap li::before{content:"!";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--no);color:#200;font:800 13px/20px Inter,sans-serif;text-align:center}
+.qa{margin-top:14px;display:grid;gap:12px}
+.ans{padding:16px;border-radius:18px;background:rgba(0,0,0,.3);border:1px solid var(--line);animation:pop .45s cubic-bezier(.2,1.2,.3,1)}
+.ans h4{margin:0 0 6px;font:700 14px/1.2 Inter,sans-serif;color:var(--dim)}
+.ans p{margin:0;white-space:pre-wrap}
+.ans.ai{border-color:rgba(57,208,255,.4);box-shadow:0 0 40px rgba(57,208,255,.12)}
+.hidden{display:none!important}
+.prog{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:4px 0 18px}
+.bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--warm),var(--hot),var(--cool));box-shadow:0 0 16px rgba(255,61,127,.5);transition:width .5s cubic-bezier(.2,.9,.2,1)}
+.wcard{animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+.qnum{margin:0;color:var(--dim);font-size:14px;font-weight:600}
+.read{margin:10px 0 2px;color:var(--cyan);font-size:14px;font-weight:700}
+.say.big{font-size:24px;line-height:1.25}
+.wopts{display:grid;gap:10px;margin-top:16px}
+.wopt{appearance:none;cursor:pointer;text-align:left;color:var(--ink);font:600 18px/1.3 Inter,sans-serif;min-height:58px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.07);border:1.5px solid var(--line);transition:background .2s,border-color .2s,transform .12s}
+.wopt:active{transform:scale(.98)}
+.wopt.sel{border-color:var(--cyan);background:rgba(57,208,255,.14)}
+.other{margin-top:16px}
+.irow{display:flex;gap:8px;align-items:center}
+.irow input{flex:1}
+.wnav{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.ring{--p:0;width:84px;height:84px;flex:none;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#120e18 78%,transparent 80% 100%),conic-gradient(var(--vc) calc(var(--p)*1%),rgba(255,255,255,.1) 0);box-shadow:0 0 36px color-mix(in srgb,var(--vc) 45%,transparent)}
+.ring b{font:800 28px/1 "Inter Tight",sans-serif;color:var(--vc)}
+.ring small{font-size:12px;color:var(--dim)}
+.brk{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px}
+.brk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 14px 11px 34px;border-radius:14px;background:rgba(0,0,0,.26);position:relative;font-size:16px}
+.brk li::before{content:"";position:absolute;left:13px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%}
+.brk li.good::before{background:var(--top)}.brk li.mid::before{background:var(--ok)}.brk li.bad::before{background:var(--no)}.brk li.ask::before{background:var(--ask)}
+.brk span{color:var(--mut)}
+.brk b{text-align:right}
+.linkbtn{appearance:none;border:0;background:none;color:var(--cyan);font:700 16px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:4px 0}
+.cta{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.cta .ci{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;background:linear-gradient(140deg,var(--cool),var(--cyan));box-shadow:0 8px 26px rgba(77,124,255,.4)}
+.cta .ci svg{width:28px;height:28px}
+.cta b{display:block;font:700 19px/1.25 "Inter Tight",sans-serif}
+.cta span{color:var(--mut);font-size:15px}
+.foot{color:var(--dim);font-size:13px;margin:22px 4px 0;line-height:1.5}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(600px,calc(100% - 20px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;border-radius:22px;background:rgba(18,14,24,.72);border:1px solid var(--line);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:0 18px 50px rgba(0,0,0,.55);z-index:10}
+nav a{display:grid;justify-items:center;gap:3px;padding:8px 2px;min-height:58px;border-radius:16px;color:var(--mut);text-decoration:none;font:600 12.5px/1.1 Inter,sans-serif;text-align:center;transition:background .25s,color .25s}
+nav a svg{width:24px;height:24px}
+nav a.on{color:#fff}
+nav a{position:relative;z-index:1}
+nav a.on svg{animation:navPop .5s cubic-bezier(.2,1.6,.3,1)}
+@keyframes navPop{0%{transform:scale(.6) translateY(4px)}100%{transform:none}}
+nav .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 24px)/4);border-radius:16px;background:linear-gradient(140deg,rgba(255,122,61,.45),rgba(255,61,127,.34));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 22px rgba(255,61,127,.32);transition:transform .6s cubic-bezier(.3,1.35,.4,1);z-index:0}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:14px;background:#fff;color:#111;font-weight:700;transition:.3s;z-index:20}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.25);border-top-color:#fff;animation:sp 0.8s linear infinite;display:inline-block;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:420px){h2{font-size:26px}.vhead{font-size:25px}.vicon{width:62px;height:62px}.vicon svg{width:32px;height:32px}.glass{padding:16px;border-radius:20px}}
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;background:#07060b;cursor:pointer;perspective:900px}
+#intro.out{animation:introOut .85s cubic-bezier(.6,0,.3,1) forwards;pointer-events:none}
+@keyframes introOut{0%{opacity:1}30%{opacity:1;filter:brightness(1.7)}100%{opacity:0;filter:brightness(1.2) blur(18px);transform:scale(1.14)}}
+#intro .field{position:absolute;inset:-25%;background:radial-gradient(30% 26% at 30% 35%,rgba(255,122,61,.75),transparent 70%),radial-gradient(28% 24% at 72% 30%,rgba(255,61,127,.6),transparent 70%),radial-gradient(36% 30% at 62% 74%,rgba(77,124,255,.65),transparent 70%),radial-gradient(26% 22% at 26% 76%,rgba(57,208,255,.45),transparent 70%);filter:blur(50px) saturate(130%);animation:fieldIn 1.8s cubic-bezier(.2,.8,.2,1) both,fieldSpin 14s linear infinite,fieldHue 5s ease-in-out infinite alternate}
+@keyframes fieldIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@keyframes fieldSpin{to{rotate:360deg}}
+@keyframes fieldHue{to{filter:blur(50px) saturate(150%) hue-rotate(28deg)}}
+#intro .flash{opacity:0;position:absolute;left:50%;top:42%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.6),rgba(255,170,200,.2) 22%,transparent 52%);mix-blend-mode:screen;pointer-events:none;animation:flash 1.2s .6s ease-out both}
+@keyframes flash{0%{opacity:0;transform:scale(.15)}16%{opacity:1}100%{opacity:0;transform:scale(1)}}
+#intro .dots{position:absolute;inset:0;pointer-events:none}
+#intro .dots i{position:absolute;left:var(--x);bottom:-12px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 12px 3px var(--c);opacity:0;animation:floatUp var(--t) var(--dl) linear infinite}
+@keyframes floatUp{0%{opacity:0;transform:translate3d(0,0,0)}12%{opacity:.95}80%{opacity:.6}100%{opacity:0;transform:translate3d(var(--dx),-108vh,0)}}
+#intro .stage{position:relative;display:grid;justify-items:center;gap:22px;padding:24px;text-align:center;transform:translate3d(var(--mx,0px),var(--my,0px),0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#intro .pulse{position:absolute;top:68px;left:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:pulse 1.5s .55s cubic-bezier(.1,.7,.2,1) both}
+#intro .pulse.r2{animation-delay:.75s;border-color:rgba(255,122,61,.7)}
+#intro .pulse.r3{animation-delay:.95s;border-color:rgba(57,208,255,.6)}
+@keyframes pulse{from{opacity:.95;transform:scale(.7)}to{opacity:0;transform:scale(3.8)}}
+#intro .mark{position:relative;overflow:hidden;width:88px;height:88px;border-radius:26px;display:grid;place-items:center;background:conic-gradient(from 200deg,var(--warm),var(--hot),var(--cool),var(--cyan),var(--warm));box-shadow:0 0 60px rgba(255,122,61,.55),0 0 120px rgba(77,124,255,.35),inset 0 2px 0 rgba(255,255,255,.55);animation:markIn 1.05s .1s cubic-bezier(.2,1.25,.3,1) both,glow 2.4s 1.2s ease-in-out infinite alternate}
+#intro .mark::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.8) 48%,transparent 62%) -160% 0/250% 100% no-repeat;animation:markSheen 1.1s 1s ease-in-out both}
+#intro .mark svg{width:48px;height:48px;position:relative;z-index:1}
+#intro .mark .ck{stroke-dasharray:12;stroke-dashoffset:12;animation:draw .55s 1.05s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes markIn{0%{opacity:0;transform:translateY(-50px) rotateX(80deg) scale(.55);filter:blur(10px)}55%{opacity:1;filter:none}100%{transform:none}}
+@keyframes markSheen{to{background-position:160% 0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes glow{to{box-shadow:0 0 90px rgba(255,61,127,.75),0 0 170px rgba(57,208,255,.5),inset 0 2px 0 rgba(255,255,255,.55)}}
+#intro h1{margin:0;font:800 clamp(40px,11vw,76px)/1.02 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:#fff;position:relative;perspective:600px}
+#intro h1 .w{display:inline-block;white-space:nowrap}
+#intro h1 .c{display:inline-block;transform-origin:50% 80%;animation:charIn .85s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(.6s + var(--i)*50ms)}
+#intro h1 .hi .c{animation-name:charPop;animation-duration:1s;text-shadow:0 0 28px rgba(255,120,160,.45)}
+@keyframes charIn{from{opacity:0;transform:translateY(.6em) rotateX(-70deg) scale(.85);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+@keyframes charPop{0%{opacity:0;transform:scale(1.9) translateY(-.15em);filter:blur(16px);text-shadow:-8px 0 rgba(255,0,90,.9),8px 0 rgba(0,190,255,.9)}60%{opacity:1;filter:none;text-shadow:-2px 0 rgba(255,0,90,.6),2px 0 rgba(0,190,255,.6)}100%{opacity:1;transform:none;text-shadow:0 0 28px rgba(255,120,160,.45)}}
+#intro h1::after{content:attr(data-t);position:absolute;inset:0;color:transparent;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%) 0 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:sheen 1.2s 1.7s ease-in-out both;pointer-events:none}
+@keyframes sheen{from{background-position:140% 0}to{background-position:-40% 0}}
+#intro p{margin:0;color:rgba(255,255,255,.8);font:500 18px/1.4 Inter,sans-serif}
+#intro p .wd{display:inline-block;animation:subIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(1.35s + var(--i)*80ms)}
+@keyframes subIn{from{opacity:0;transform:translateY(12px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+#intro .bar{width:min(220px,60vw);height:4px;border-radius:99px;background:rgba(255,255,255,.12);animation:subIn .6s 1.5s both}
+#intro .bar i{position:relative;display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--warm),var(--hot),var(--cyan));animation:load 1.6s 1.55s cubic-bezier(.6,0,.2,1) forwards;box-shadow:0 0 14px rgba(255,61,127,.7)}
+#intro .bar i::after{content:"";position:absolute;right:-5px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;box-shadow:0 0 16px 5px rgba(120,210,255,.9)}
+@keyframes load{to{width:100%}}
+#intro .skip{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:rgba(255,255,255,.5);font:500 13px Inter,sans-serif;animation:subIn .6s 2s both,blinkTxt 1.6s 2.6s ease-in-out infinite alternate}
+@keyframes blinkTxt{to{opacity:.35}}
+body.intro .wrap,body.intro nav{opacity:0}
+.wrap,nav{transition:opacity .6s .15s}
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.ring{transition:--p 1.4s cubic-bezier(.2,.8,.2,1)}
+.rv{opacity:0}
+.rv.in{animation:rvIn .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--rd,0ms)}
+@keyframes rvIn{from{opacity:0;transform:translateY(26px) scale(.975);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.lrow.rv .fill{transform:scaleX(0)}
+.lrow.rv.in .fill{animation:grow 1.1s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--rd,0ms) + 250ms)}
+.verdict::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%) -150% 0/220% 100% no-repeat;animation:cardSheen 1.3s .35s ease-out both}
+@keyframes cardSheen{to{background-position:150% 0}}
+.vicon,.verdict .ring{position:relative;animation:iconPop .75s .1s cubic-bezier(.2,1.6,.3,1) both}
+.vicon::after,.verdict .ring::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--vc);animation:burst 1.1s .35s ease-out both;pointer-events:none}
+@keyframes iconPop{from{opacity:0;transform:scale(.3) rotate(-25deg)}to{opacity:1;transform:none}}
+@keyframes burst{from{opacity:.95;transform:scale(.8)}to{opacity:0;transform:scale(2)}}
+.vhead{animation:headIn .6s .22s cubic-bezier(.2,.8,.2,1) both}
+.vsub,.vbody{animation:headIn .6s .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes headIn{from{opacity:0;transform:translateX(-12px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.btn,.chip,.wopt,.opt,.ghost{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%) -200% 0/250% 100% no-repeat;animation:btnShine 5s 2.5s ease-in-out infinite}
+@keyframes btnShine{0%,72%{background-position:-200% 0}100%{background-position:200% 0}}
+.rip{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(255,255,255,.45);pointer-events:none;animation:rip .65s ease-out forwards}
+@keyframes rip{to{transform:scale(38);opacity:0}}
+.wopt.sel{animation:selPop .4s cubic-bezier(.2,1.6,.3,1)}
+@keyframes selPop{50%{transform:scale(1.03)}}
+.rv.in .num{animation:numSpin .9s cubic-bezier(.2,1.4,.3,1) both;animation-delay:calc(var(--rd,0ms) + 200ms)}
+@keyframes numSpin{from{opacity:0;transform:rotate(-90deg) scale(.4)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#intro .dots,#intro .pulse{display:none}#intro .field{animation:fieldIn 1.8s cubic-bezier(.2,.8,.2,1) both}body::before,.btn::after,#intro .skip{animation:none}}
+</style>
+</head>
+<body class="intro">
+<div id="intro" role="status" aria-label="Betöltés">
+  <div class="field"></div>
+  <div class="flash"></div>
+  <div class="dots" id="dots"></div>
+  <div class="stage" id="stage">
+    <span class="pulse"></span><span class="pulse r2"></span><span class="pulse r3"></span>
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#120a10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/><path class="ck" d="m9 10.5 2 2 4-4"/></svg></div>
+    <h1 id="hello" data-t="Helló, Melinda!"><span class="w">Helló,</span> <span class="w hi">Melinda!</span></h1>
+    <p id="isub">Együtt megtaláljuk a jó laptopot.</p>
+    <div class="bar"><i></i></div>
+  </div>
+  <div class="skip">Koppints a továbblépéshez</div>
+</div>
+<div class="wrap">
+<header>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#120a10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/><path d="m9 10.5 2 2 4-4"/></svg></div>
+  <div style="flex:1"><h1>Laptopsegéd</h1><p>Hogy biztosan a jó gamer laptop legyen</p></div>
+  <button type="button" class="ghost hidden" id="install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Telepítés</button>
+</header>
+
+<section class="view" id="v-ellenorzes">
+  <div class="glass">
+    <h2>Mit mutat az eladó?</h2>
+    <p class="lead">Írd be a gép nevét, a cikkszámát vagy azt, amit a videókártyáról mond. Elég egy darab is.</p>
+    <form id="f">
+      <label class="big" for="q">Gép, cikkszám vagy videókártya</label>
+      <textarea id="q" rows="2" placeholder="pl. Lenovo LOQ 15IRX10, 83JE01JUHV vagy RTX 5060" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
+      <button class="btn full" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Ellenőrzöm</button>
+    </form>
+    <div class="chips" id="quick"></div>
+    <div id="photo" class="hidden">
+      <label class="ghost" style="margin-top:12px;width:100%;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Lefotózom az árcédulát<input id="pic" type="file" accept="image/*" capture="environment" hidden></label>
+    </div>
+    <p class="hint">Tipp: a cikkszám az árcédulán vagy a doboz oldalán van, betűk és számok keveréke.</p>
+  </div>
+  <a class="glass cta" href="#kerdesek"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#06122e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg></div><div><b>Olyan gépet ajánlanak, ami nincs a listán?</b><span>Kérdezd végig az eladót lépésről lépésre, és megmondom, mennyire jó.</span></div></a>
+  <div id="res"></div>
+  <div class="glass">
+    <h3>A legfontosabb: a videókártya</h3>
+    <p class="lead" style="margin:0">Ettől lesz jó játékra. Minél hosszabb a csík, annál erősebb (nagyjából).</p>
+    <div class="ladder" id="ladder"></div>
+    <p class="hint">A processzor, a RAM és a gamer kinézet sokkal kevésbé számít.</p>
+  </div>
+</section>
+
+<section class="view" id="v-top5">
+  <div class="glass">
+    <h2>A top 5, amit kereshetsz</h2>
+    <p class="lead">Mind kapható a Telekomnál, és egyik sem drágább a kedvencnél, a Lenovo LOQ 15IRX10-nél. Az első a legjobb.</p>
+  </div>
+  <div id="toplist"></div>
+  <div class="glass">
+    <details open>
+      <summary>Ha ezt ajánlják: még jobb LOQ 15IRX10</summary>
+      <p class="hint" style="margin-top:4px">Ugyanaz a gép, mint a kedvenc, csak jobb felszereltséggel. Ha az eladó ezek közül ajánl egyet, és nem kerül sokkal többe, nyugodtan vedd meg.</p>
+      <div class="mini" id="better"></div>
+    </details>
+    <details>
+      <summary>Jó gépek, de drágábbak</summary>
+      <p class="hint" style="margin-top:4px">Csak akkor, ha ugyanannyiért adják, mint a LOQ 15IRX10-et.</p>
+      <div class="mini" id="pricey"></div>
+    </details>
+    <details>
+      <summary>Ezeket ne vedd meg</summary>
+      <div class="mini" id="avoid"></div>
+    </details>
+  </div>
+</section>
+
+<section class="view" id="v-kerdesek">
+  <div class="glass" id="wiz">
+    <div id="wizhead">
+      <h2>Ismeretlen gépet ajánlanak?</h2>
+      <p class="lead">Kérdezd végig az eladót. Felolvasod a kérdést, és koppintasz a válaszra. A végén megmondom, mennyire jó.</p>
+    </div>
+    <div class="prog"><div class="bar" id="bar"></div></div>
+    <div id="wstep"></div>
+  </div>
+  <div class="glass">
+    <h3>Ne dőlj be ezeknek</h3>
+    <ul class="trap">
+      <li>A gamer kinézet, a színes világítás és a „Gaming” szó a nevében semmit nem jelent. A videókártya számít.</li>
+      <li>Az „i7” vagy a „Ryzen 7” önmagában nem jelenti, hogy jó játékra.</li>
+      <li>Az RTX 3050 és az RTX 4050 új gépben is gyenge.</li>
+      <li>Ugyanaz a videókártya egy vékony, kis töltős gépben sokkal lassabb. A töltőn legyen legalább kb. 200 W.</li>
+      <li>16 GB-nál kevesebb RAM és gyenge processzor (i3, Ryzen 3, Celeron) kizáró ok.</li>
+      <li>Ha azt mondják, „ez is ugyanolyan jó”, írd be a nevét az Ellenőrzésbe, és nézd meg, mit mond.</li>
+      <li>Ne siess. Nyugodtan mondd: „Egy pillanat, megnézem.”</li>
+    </ul>
+  </div>
+</section>
+
+<section class="view" id="v-kerdezz">
+  <div class="glass">
+    <h2>Kérdésed van?</h2>
+    <p class="lead">Írd be, amit nem értesz, vagy amit az eladó mondott. Azonnal válaszolok.</p>
+    <form id="af">
+      <label class="big" for="aq">A kérdésed</label>
+      <textarea id="aq" rows="3" placeholder="pl. Azt mondja, ebben RTX 4060 van, az jó?"></textarea>
+      <button class="btn full" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14"/><path d="m13 6 6 6-6 6"/></svg>Válaszolj</button>
+    </form>
+    <div class="qa" id="qa"></div>
+    <h3 style="margin:22px 0 0">Gyakori kérdések</h3>
+    <div class="chips" id="faqchips"></div>
+  </div>
+</section>
+
+<p class="foot">Saját segéd, nem a Telekom oldala. Gépadatok a telekom.hu webshopból, 2026. december 10. Az üzletben a kínálat eltérhet, az árat az eladó mondja meg.</p>
+</div>
+
+<nav id="nav">
+  <span class="ind" id="ind" aria-hidden="true"></span>
+  <a href="#ellenorzes" data-v="ellenorzes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Ellenőrzés</a>
+  <a href="#top5" data-v="top5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.8 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg>Top 5</a>
+  <a href="#kerdesek" data-v="kerdesek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Kikérdezés</a>
+  <a href="#kerdezz" data-v="kerdezz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5M12 16.5h.01"/></svg>Kérdezz</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const intro = document.getElementById('intro');
+let ci = 0;
+const STOPS = [[255,200,160],[255,128,174],[160,186,255]];
+const tint = t => { const k = t<.5?0:1, u = t<.5?t*2:(t-.5)*2, a = STOPS[k], b = STOPS[k+1]; return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*u)).join(',')+')'; };
+document.querySelectorAll('#hello .w').forEach(w=>{ const chars = [...w.textContent], hi = w.classList.contains('hi'); w.innerHTML = chars.map((ch,j)=>'<span class="c" style="--i:'+(ci++)+(hi?';color:'+tint(chars.length>1?j/(chars.length-1):0):'')+'">'+ch+'</span>').join(''); });
+const isub = document.getElementById('isub');
+isub.innerHTML = isub.textContent.split(' ').map((w,i)=>'<span class="wd" style="--i:'+i+'">'+w+'</span>').join(' ');
+const dots = document.getElementById('dots'), DC = ['rgba(255,122,61,.9)','rgba(255,61,127,.9)','rgba(77,124,255,.9)','rgba(57,208,255,.9)'];
+dots.innerHTML = Array.from({length:26},(_,i)=>{const r=Math.random; return '<i style="--x:'+(r()*100).toFixed(1)+'%;--s:'+(2+r()*4).toFixed(1)+'px;--t:'+(3.2+r()*3.5).toFixed(2)+'s;--dl:'+(r()*2.4).toFixed(2)+'s;--dx:'+((r()-.5)*90).toFixed(0)+'px;--c:'+DC[i%4]+'"></i>';}).join('');
+const stage = document.getElementById('stage');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches) intro.addEventListener('pointermove', e=>{ const x=(e.clientX/innerWidth-.5)*-22, y=(e.clientY/innerHeight-.5)*-22; stage.style.setProperty('--mx',x.toFixed(1)+'px'); stage.style.setProperty('--my',y.toFixed(1)+'px'); });
+const endIntro = () => { if(!intro || intro.classList.contains('out')) return; intro.classList.add('out'); document.body.classList.remove('intro'); setTimeout(()=>intro.remove(),900); setTimeout(()=>{ if(window.armReveal) window.armReveal(); },120); };
+setTimeout(endIntro, 3700);
+intro.addEventListener('click', endIntro);
+addEventListener('keydown', e=>{ if(e.key==='Escape'||e.key==='Enter') endIntro(); }, {once:true});
+const BUDGET = 612950;
+const VC = {top:'var(--top)',good:'var(--top)',ok:'var(--ok)',pricey:'var(--pricey)',weak:'var(--weak)',no:'var(--no)',nogamer:'var(--no)',ask:'var(--ask)',unknown:'var(--ask)'};
+const HEAD = {top:'Ezt nyugodtan vedd meg!',good:'Ez jó választás',ok:'Jó, de csak B-terv',pricey:'Jó gép, de drágább a keretnél',weak:'Inkább ne vedd meg',no:'Ezt ne vedd meg!',nogamer:'Ez nem játékra való gép',ask:'Kérdezz rá még egy dologra',unknown:'Ezt nem ismerem fel'};
+const PILL = {top:'Vedd meg',good:'Jó',ok:'B-terv',pricey:'Drágább',weak:'Inkább ne',no:'Ne vedd meg',nogamer:'Nem gamer'};
+const ICON = {
+  yes:'<svg viewBox="0 0 24 24" fill="none" stroke="#06240f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  mid:'<svg viewBox="0 0 24 24" fill="none" stroke="#2b1a00" stroke-width="3" stroke-linecap="round"><path d="M12 6v7M12 17.5h.01"/></svg>',
+  no:'<svg viewBox="0 0 24 24" fill="none" stroke="#2a0008" stroke-width="3.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
+  ask:'<svg viewBox="0 0 24 24" fill="none" stroke="#1b1236" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .8-1 1.5v.4M12 17.5h.01"/></svg>',
+  money:'<svg viewBox="0 0 24 24" fill="none" stroke="#061a36" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M16 7.5c-.8-1-2.2-1.5-4-1.5-2.2 0-4 1-4 2.8 0 4 8 2 8 6.2 0 1.8-1.8 3-4 3-2 0-3.5-.6-4.3-1.8"/></svg>'
+};
+const VICON = {top:'yes',good:'yes',ok:'mid',pricey:'money',weak:'mid',no:'no',nogamer:'no',ask:'ask',unknown:'ask'};
+
+const CAT = [
+ {id:'loq15irx10',pw:'245 W (a videókártya teljes erővel megy)',rank:1,v:'top',name:'Lenovo LOQ 15IRX10',part:'83JE01JUHV',keys:['83JE01JUHV'],gpu:'RTX 5060',cpu:'Intel Core i7-13645HX (14 mag)',ram:'16 GB (egy modul, bővíthető)',ssd:'512 GB (van még egy üres hely)',scr:'15,6", 144 Hz',war:'3 év, helyszíni javítással',kg:'2,4 kg',price:612950,why:'Erős videókártya és erős processzor. Ez a kedvenc, ezt szeretné a legjobban.',watch:'A cikkszám legyen 83JE01JUHV, a videókártya RTX 5060. Ha más 83JE-vel kezdődő kódot mutatnak, kérdezd meg a videókártyát.'},
+ {id:'loq15ahp10',pw:'videókártya 100–115 W-os, ez jó',rank:2,v:'top',name:'Lenovo LOQ 15AHP10',part:'83JG004VHV',keys:['83JG004VHV'],gpu:'RTX 5060',cpu:'AMD Ryzen 7 250 (8 mag)',ram:'16 GB',ssd:'1 TB (dupla)',scr:'15,6", 144 Hz',war:'3 év Premium Care',kg:'2,4 kg',price:589850,why:'Ugyanolyan erős videókártya, kétszer akkora tárhely, és olcsóbb. Majdnem olyan jó, mint az első.',watch:'Csapda: a 83JG004WHV majdnem ugyanez a kód, de gyengébb gép (RTX 5050). A V betűs a jó, a W betűs a gyengébb!',red:true},
+ {id:'cyborgc2wf',pw:'180 W (kisebb, a videókártya kicsit visszafogottabb)',rank:3,v:'top',name:'MSI Cyborg 15 Max C2WF',part:'C2WF-217HU',keys:['C2WF','9S715T111217'],gpu:'RTX 5060',cpu:'Intel Core 7 240H (10 mag)',ram:'16 GB',ssd:'512 GB',scr:'15,6", 144 Hz',war:'3 év gyártói',kg:'2,0 kg',price:576650,why:'RTX 5060 olcsóbban, és ez a legkönnyebb. A kisebb töltő miatt a videókártya kicsit lassabb, mint a két Lenovóban, ezért csak a harmadik.',watch:'Csak a C2WF a jó. A C2WE gyengébb (RTX 5050), a C2WG erősebb, de drágább.',red:true},
+ {id:'loq15ahp11',pw:'245 W',rank:4,v:'ok',name:'Lenovo LOQ 15AHP11',part:'83TN008EHV',keys:['83TN008EHV','15AHP11'],gpu:'RTX 5050',cpu:'AMD Ryzen 7 250 (8 mag)',ram:'16 GB',ssd:'512 GB',scr:'15,3", 165 Hz',war:'3 év Premium Care',kg:'2,1 kg',price:555830,why:'Új modell, jó processzor, gyors kijelző. A videókártya egy fokkal gyengébb.',watch:'RTX 5050 van benne, ez a B-terv, ha az első hármat nem találod.'},
+ {id:'victus',rank:5,v:'ok',name:'HP Victus 15-fb3013nh',part:'C92W6EA',keys:['FB3013NH','C92W6EA'],gpu:'RTX 5050',cpu:'AMD Ryzen AI 5 340 (6 mag)',ram:'24 GB',ssd:'1 TB',scr:'15,6", 144 Hz',war:'1+2 év, nem helyszíni',kg:'2,3 kg',price:482570,why:'A legolcsóbb jó választás: sok memória és nagy tárhely.',watch:'RTX 5050 van benne, ez is B-terv. A sima „HP Victus” nem elég, a név vége legyen fb3013nh.'},
+ {id:'katana15',pw:'240 W',v:'top',bonus:true,name:'MSI Katana 15 HX B14WFK',part:'B14WFK-445HU',keys:['B14WFK'],gpu:'RTX 5060',cpu:'Intel Core i7-14650HX (16 mag)',ram:'16 GB',ssd:'1 TB',scr:'15,6" QHD, 165 Hz',war:'3 év gyártói',kg:'2,4 kg',price:595790,why:'Nagyon jó gép, de december 10-én nem volt készleten, és csak online lehetett rendelni. Ha mégis van, nyugodtan vedd meg.'},
+ {id:'irx_011v',better:true,v:'top',pw:'245 W',name:'Lenovo LOQ 15IRX10 (RTX 5070)',part:'83JE011VHV',keys:['83JE011VHV'],gpu:'RTX 5070',cpu:'Intel Core i7-13650HX (14 mag)',ram:'32 GB (2×16)',ssd:'1 TB',scr:'15,6", 144 Hz',why:'Ez a legerősebb magyar LOQ 15IRX10: erősebb videókártya, dupla memória és tárhely. Ha ugyanannyiért vagy kicsit drágábban adják, ez a legjobb.'},
+ {id:'irx_003t',better:true,v:'top',pw:'245 W',name:'Lenovo LOQ 15IRX10 (RTX 5070, Windows nélkül)',part:'83JE003THV',keys:['83JE003THV'],gpu:'RTX 5070',cpu:'Intel Core i7-13650HX (14 mag)',ram:'24 GB (2×12)',ssd:'1 TB',scr:'15,6", 144 Hz',why:'Erősebb videókártya, 24 GB memória. Figyelem: Windows nincs rajta, azt külön kell telepíteni.'},
+ {id:'irx_01af',better:true,v:'top',pw:'245 W',name:'Lenovo LOQ 15IRX10 (32 GB, 1 TB)',part:'83JE01AFHV',keys:['83JE01AFHV'],gpu:'RTX 5060',cpu:'Intel Core i7-13645HX (14 mag)',ram:'32 GB (2×16)',ssd:'1 TB',scr:'15,6", 144 Hz',why:'Ugyanaz, mint a kedvenc, de dupla memóriával és dupla tárhellyel. Jobb, mint a 83JE01JUHV.'},
+ {id:'irx_0124',better:true,v:'top',pw:'245 W',name:'Lenovo LOQ 15IRX10 (32 GB, 1 TB)',part:'83JE0124HV',keys:['83JE0124HV'],gpu:'RTX 5060',cpu:'Intel Core i7-13650HX (14 mag)',ram:'32 GB (2×16)',ssd:'1 TB',scr:'15,6", 144 Hz',why:'RTX 5060, dupla memória és tárhely. Jobb, mint a 83JE01JUHV.'},
+ {id:'irx_00qr',v:'good',pw:'170 W (kisebb töltő)',name:'Lenovo LOQ 15IRX10 (i7-13700HX)',part:'83JE00QRHV',keys:['83JE00QRHV'],gpu:'RTX 5060',cpu:'Intel Core i7-13700HX (16 mag)',ram:'32 GB (2×16)',ssd:'1 TB',scr:'15,6", 144 Hz',why:'Jó gép sok memóriával, de csak 170 W-os töltő jár hozzá, ezért nagy terhelésnél visszafogottabb, mint a 245 W-osak.'},
+ {id:'irx_5060hu',v:'top',name:'Lenovo LOQ 15IRX10 (RTX 5060, magyar változat)',part:'83JE01JSHV, 83JE01JTHV, 83JE01EKHV, 83JE01AEHV, 83JE00QQHV, 83JE00QSHV, 83JE003UHV, 83JE003VHV, 83JE0073HV',keys:['83JE01JSHV','83JE01JTHV','83JE01EKHV','83JE01AEHV','83JE00QQHV','83JE00QSHV','83JE003UHV','83JE003VHV','83JE0073HV'],gpu:'RTX 5060',why:'Ugyanolyan erős videókártya, mint a kedvencben. A memória és a tárhely változónként eltér: kérdezd meg, mennyi a RAM (16 GB vagy több kell), és nézd meg a töltőt (245 W a legjobb).'},
+ {id:'irx_5050hu',v:'ok',trap:true,name:'Lenovo LOQ 15IRX10 (RTX 5050, gyengébb)',part:'pl. 83JE01JRHV, 83JE01P8HV, 83JE01ACHV',keys:['83JE01P8HV','83JE01P9HV','83JE01PAHV','83JE01JRHV','83JE01ELHV','83JE01ACHV','83JE01ADHV','83JE01BMHV','83JE011UHV','83JE00QMHV','83JE00QNHV','83JE00QPHV','83JE003SHV','83JE0072HV','83JE0074HV'],gpu:'RTX 5050',why:'Ugyanaz a ház és név, de gyengébb videókártya (RTX 5050). Csak B-terv. Kérd az RTX 5060-as változatot (pl. 83JE01JUHV).'},
+ {id:'legion5',pw:'videókártya 115 W-os',v:'pricey',name:'Lenovo Legion 5 15IRX10',part:'83LY00WLHV',keys:['83LY00WLHV'],gpu:'RTX 5060',cpu:'Intel Core i7-13650HX',ram:'16 GB',ssd:'1 TB',scr:'15,3", 165 Hz',price:695450,why:'Nagyon jó gép, szebb ház és jobb hűtés, de ugyanaz a videókártya, mint a LOQ-ban, és drágább.'},
+ {id:'legion5oled',v:'pricey',name:'Lenovo Legion 5 15IRX10 OLED',part:'83LY0109HV',keys:['83LY0109HV'],gpu:'RTX 5060',cpu:'Intel Core i7-14700HX',ram:'16 GB',ssd:'512 GB',scr:'15,1" OLED, 165 Hz',price:775310,why:'Gyönyörű kijelző, de sokkal drágább, a videókártya ugyanaz.'},
+ {id:'a16_5060',v:'pricey',name:'Asus TUF Gaming A16 FA608UMI-TU167W',part:'FA608UMI-TU167W',keys:['FA608UMI','TU167W'],gpu:'RTX 5060',cpu:'AMD Ryzen 7 260',ram:'16 GB',ssd:'512 GB',scr:'16"',price:706010,why:'Jó gép, de drágább a LOQ-nál, és ugyanaz a videókártya van benne.'},
+ {id:'a16_5070',v:'pricey',name:'Asus TUF Gaming A16 (RTX 5070)',part:'90NR0KT1-M00CJ0',keys:['90NR0KT1M00CJ0'],gpu:'RTX 5070',cpu:'AMD Ryzen 7 260',ram:'16 GB',ssd:'512 GB',scr:'16", 165 Hz',price:812270,why:'Erősebb, de jóval drágább a keretnél.'},
+ {id:'cyborgc2wg',v:'pricey',name:'MSI Cyborg 15 Max C2WG',part:'C2WG-218HU',keys:['C2WG','9S715T111218'],gpu:'RTX 5070',cpu:'Intel Core 7 240H',ram:'16 GB',ssd:'512 GB',scr:'15,6", 144 Hz',price:663770,why:'Erősebb videókártya, de drágább a keretnél.'},
+ {id:'loqw',v:'ok',trap:true,name:'Lenovo LOQ 15AHP10 (gyengébb változat)',part:'83JG004WHV',keys:['83JG004WHV'],gpu:'RTX 5050',cpu:'AMD Ryzen 5 220 (6 mag)',ram:'16 GB',ssd:'1 TB',scr:'15,6", 144 Hz',price:551210,why:'Ez a csapda! Szinte ugyanaz a kód, mint a jó 83JG004VHV-é, de gyengébb a videókártya és a processzor. Csak B-terv.'},
+ {id:'loq17',v:'ok',name:'Lenovo LOQ 17 (83JH00BRHV)',part:'83JH00BRHV',keys:['83JH00BRHV'],gpu:'RTX 5050',cpu:'Intel Core i5-13450HX',ram:'16 GB',ssd:'1 TB',scr:'17,3", 165 Hz',kg:'2,9 kg',price:546590,why:'Nagy képernyő, de nehéz (2,9 kg), és csak RTX 5050. B-terv.'},
+ {id:'cyborgc2we',v:'weak',name:'MSI Cyborg 15 Max C2WE',part:'C2WE-216HU',keys:['C2WE','9S715T111216'],gpu:'RTX 5050',cpu:'Intel Core 7 240H',ram:'16 GB',ssd:'512 GB',scr:'15,6", halvány és lassú kijelző',price:522530,why:'RTX 5050 és gyenge kijelző. Inkább a C2WF-et kérd (abban RTX 5060 van).'},
+ {id:'tuf_5050',v:'no',name:'Asus TUF Gaming F16 FX608JHI-TU203W',part:'FX608JHI-TU203W',keys:['FX608JHI','TU203W'],gpu:'RTX 5050',cpu:'Intel Core i5-14450HX',ram:'16 GB',ssd:'512 GB',scr:'16"',price:628790,why:'Drágább a LOQ 15IRX10-nél, mégis gyengébb videókártya van benne. Nem éri meg.'},
+ {id:'omen15',v:'no',name:'HyperX OMEN 15 (15-gb0000nh)',part:'DG1D0EA',keys:['GB0000NH','DG1D0EA'],gpu:'RTX 5050',cpu:'AMD Ryzen 5 240',ram:'16 GB',ssd:'1 TB',scr:'15,3" 2,5K, 180 Hz, nagyon szép',price:621530,why:'Szép kijelző, de drágább a LOQ 15IRX10-nél és gyengébb a videókártyája. Nem éri meg.'},
+ {id:'nitrov',v:'no',name:'Acer Nitro V ANV15-52-573Q',part:'NH.QZ9EU.004',keys:['ANV1552573Q','NHQZ9EU004'],gpu:'RTX 5050',cpu:'Intel Core 5 210H',ram:'16 GB DDR4 (régebbi fajta)',ssd:'1 TB',scr:'15,6"',price:613610,why:'Ugyanannyiba kerül, mint a LOQ 15IRX10, de sokkal gyengébb. Nem éri meg.'},
+ {id:'tuf_3050',pw:'150 W (gyenge)',v:'no',name:'Asus TUF Gaming F16 (sima, kód nélkül)',part:'90NR0MZ6-M00JA0',keys:['90NR0MZ6M00JA0'],gpu:'RTX 3050',cpu:'Intel Core 5 205H',ram:'16 GB',ssd:'512 GB',scr:'16", 144 Hz',price:484250,why:'RTX 3050: régi, gyenge videókártya. Gamernek néz ki, de nem az.'},
+ {id:'loqarp',pw:'135 W (gyenge)',v:'no',name:'Lenovo LOQ 15ARP10E',part:'83S000HLHV',keys:['15ARP10E','83S000HLHV'],gpu:'RTX 3050',cpu:'AMD Ryzen 5 150',ram:'16 GB',ssd:'512 GB',scr:'15,6", 144 Hz',price:450890,why:'RTX 3050: gyenge. Hiába LOQ a neve, ez nem az, amit keresünk.'},
+ {id:'thinuc',v:'no',name:'MSI Thin 15 B13UC',part:'B13UC-3228',keys:['B13UC'],gpu:'RTX 3050',price:338910,why:'RTX 3050: gyenge.'},
+ {id:'thinve',v:'weak',name:'MSI Thin 15 B13VE / B17VE',part:'B13VE vagy B17VE',keys:['B13VE','B17VE'],gpu:'RTX 4050',price:373370,why:'Olcsó, de az RTX 4050 gyenge az új játékokhoz.'},
+ {id:'nitrolite',v:'weak',name:'Acer Nitro Lite NL16-71G-51UK',part:'NH.DAGEU.001',keys:['NL1671G','NHDAGEU001'],gpu:'RTX 4050',cpu:'Intel Core 5 210H',ram:'16 GB',ssd:'512 GB',scr:'16", 165 Hz',price:297030,why:'Nagyon olcsó, de az RTX 4050 gyenge az új játékokhoz.'}
+];
+const BY = Object.fromEntries(CAT.map(c=>[c.id,c]));
+
+const FAM = [
+ {test:c=>c.includes('ESSENTIAL'),v:'weak',force:true,text:'Vigyázat! A „LOQ Essentials” a LOQ olcsóbb, lefojtott változata: benne a videókártya sokkal kevesebb áramot kap (pl. az RTX 5060 csak kb. 65 W-ot), ezért lassabb. Nem ugyanaz, mint a LOQ 15IRX10.'},
+ {test:c=>c.includes('LEGION')&&/PRO|7I|9I|16IAX/.test(c),v:'pricey',text:'A Legion Pro és a nagyobb Legionok egymillió forint körül vagy fölött vannak. Nagyon erősek, de messze a keret fölött.'},
+ {test:c=>c.includes('LEGION'),opts:['legion5','legion5oled'],text:'A Legion 5 nagyon jó gép, de a Telekomnál mindkét változat drágább a LOQ 15IRX10-nél, és ugyanaz a videókártya (RTX 5060) van bennük.'},
+ {test:c=>c.includes('15IRX10')||c.includes('LOQ15IRX')||c.startsWith('83JE')||c.includes('83JE'),opts:['loq15irx10','irx_011v','irx_01af','irx_0124','irx_5050hu'],text:'Ez a kedvenc típus, de rengeteg változata van. A Telekomnál az RTX 5060-as van (83JE01JUHV). Vannak gyengébbek (RTX 5050) és jobbak is (RTX 5070, 32 GB). Kérdezd meg a pontos cikkszámot és a videókártyát.'},
+ {test:c=>c.includes('15AHP10')||c.includes('83JG'),opts:['loq15ahp10','loqw'],text:'Ebből a típusból kétféle van, és csak egy betű a különbség a cikkszámban. A 83JG004VHV a jó (RTX 5060), a 83JG004WHV a gyengébb (RTX 5050).'},
+ {test:c=>c.includes('83TN'),opts:['loq15ahp11'],text:'Ez a LOQ 15AHP11 családja. A Telekomnál az RTX 5050-es változat van (83TN008EHV).'},
+ {test:c=>c.includes('83JH'),opts:['loq17'],text:'Ez a 17 colos LOQ családja. A Telekomnál az RTX 5050-es van.'},
+ {test:c=>c.includes('83S0')||c.includes('ARP10'),opts:['loqarp'],text:'Ez a gyengébb LOQ (RTX 3050).'},
+ {test:c=>c.includes('CYBORG'),opts:['cyborgc2wf','cyborgc2we','cyborgc2wg'],text:'A Cyborg 15 Max háromféle. A név végén lévő kód dönt: C2WF a jó, C2WE gyengébb, C2WG drágább.'},
+ {test:c=>c.includes('KATANA'),opts:['katana15'],text:'A Katanából több fajta van. Az RTX 5060-as (B14WFK) nagyon jó, a régebbiek gyengébbek. Kérdezd meg a videókártyát.'},
+ {test:c=>c.includes('A16'),opts:['a16_5060','a16_5070'],text:'A TUF A16 mindkét változata jó gép, de mindkettő drágább a keretnél.'},
+ {test:c=>c.includes('F16')||c.includes('TUFGAMING')||c.includes('TUF'),opts:['tuf_3050','tuf_5050'],text:'A TUF F16-ból a Telekomnál egy gyenge (RTX 3050) és egy drága, de csak közepes (RTX 5050) van. Egyik sem éri meg, a LOQ jobb.'},
+ {test:c=>c.includes('VICTUS'),opts:['victus'],text:'HP Victusból többféle van. A Telekomnál a 15-fb3013nh (RTX 5050) a jó B-terv. Kérdezd meg a videókártyát.'},
+ {test:c=>c.includes('OMEN')&&!c.includes('MAX'),opts:['omen15'],text:'Ez a HyperX OMEN 15.'},
+ {test:c=>c.includes('NITRO'),opts:['nitrov','nitrolite'],text:'Az Acer Nitrók a Telekomnál nem érik meg: drágák vagy gyengék.'},
+ {test:c=>c.includes('THIN'),opts:['thinuc','thinve'],text:'Az MSI Thin olcsó, de gyenge videókártyás gép.'},
+ {test:c=>/ZEPHYRUS|ROG|RAIDER|CROSSHAIR|PREDATOR|HELIOS|ALIENWARE|OMENMAX|STRIX|STEALTH|TITAN/.test(c),v:'pricey',text:'Ez egy csúcsgép, nagyon erős, de egymillió forint körül vagy fölött van. Messze a keret fölött.'},
+ {test:c=>/MACBOOK|APPLE|IPAD/.test(c),v:'nogamer',text:'A MacBook nagyon jó gép, de a legtöbb játék nem fut rajta. Gamer laptopnak nem jó.'},
+ {test:c=>/IDEAPAD|ASPIRE|VIVOBOOK|ZENBOOK|PAVILION|INSPIRON|YOGA|THINKPAD|THINKBOOK|SWIFT|MATEBOOK|MAGICBOOK|ELITEBOOK|PROBOOK|LATITUDE|MODERN|PRESTIGE|SURFACE|CHROMEBOOK|GALAXYBOOK|ENVY/.test(c),v:'nogamer',text:'Ez irodai, hétköznapi laptop. Nincs benne rendes videókártya, játékra nem jó.'},
+ {test:c=>c.includes('LOQ'),opts:['loq15irx10','loq15ahp10','loq15ahp11','loqw','loq17','loqarp'],text:'LOQ-ból sokféle van, a jó és a gyenge is ugyanígy néz ki. A cikkszám vagy a videókártya dönt.'}
+];
+
+const GPUS = [
+ {g:'RTX 3050',w:30,v:'no',tag:'Ne'},
+ {g:'RTX 4050',w:48,v:'weak',tag:'Inkább ne'},
+ {g:'RTX 5050',w:58,v:'ok',tag:'B-terv'},
+ {g:'RTX 4060',w:63,v:'good',tag:'Jó'},
+ {g:'RTX 5060',w:74,v:'top',tag:'Ez kell!'},
+ {g:'RTX 5070',w:88,v:'pricey',tag:'Erős, de drága'}
+];
+
+function gpuInfo(n){
+  const t = {
+   '5090':['pricey','Ez a legerősebb, de több mint egymillió forintos gépekben van.'],
+   '5080':['pricey','Nagyon erős, de nagyon drága gépekben van.'],
+   '5070TI':['pricey','Nagyon erős, de messze a keret fölött.'],
+   '5070':['pricey','Ez erősebb az RTX 5060-nál. Jó, de csak akkor, ha a gép nem drágább, mint a Lenovo LOQ 15IRX10.'],
+   '4090':['pricey','Régebbi csúcskártya, nagyon drága gépekben.'],
+   '4080':['pricey','Régebbi, erős kártya, drága gépekben.'],
+   '4070':['pricey','Régebbi, jó kártya. Csak akkor, ha nem drágább a keretnél.'],
+   '5060':['top','Az RTX 5060 pont az, amit keresünk. Ha a gép nem drágább, mint a Lenovo LOQ 15IRX10, jó vétel.'],
+   '4060':['good','Az előző generáció, de még jó. Csak akkor vedd, ha olcsóbb, mint egy RTX 5060-as gép.'],
+   '5050':['ok','Az RTX 5050 elfogadható, de gyengébb az RTX 5060-nál. Csak akkor, ha RTX 5060-ast nem találsz.'],
+   '4050':['weak','Az RTX 4050 gyenge az új játékokhoz. Inkább ne.'],
+   '3060':['weak','Régi kártya, új gépben már nem éri meg.'],
+   '3050':['no','Az RTX 3050 régi és gyenge. Ne vedd meg, akármilyen gamernek is néz ki.'],
+   '2050':['no','Nagyon gyenge, régi kártya.'],
+   '1650':['no','Nagyon régi, gyenge kártya.']
+  }[n];
+  return t ? {v:t[0],text:t[1]} : null;
+}
+const PAT_MSI = {UC:'3050',VE:'4050',VF:'4060',VG:'4070',WE:'5050',WF:'5060',WG:'5070',WH:'5080'};
+const PAT_ASUS = {H:'5050',M:'5060',P:'5070'};
+
+const fold = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const compact = s => fold(s).toUpperCase().replace(/[^A-Z0-9]/g,'');
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function detectGpu(raw){
+  const f = fold(raw);
+  let m = f.match(/(?:rtx|geforce)\s*-?\s*(\d{4})\s*(ti)?/);
+  if(!m) m = f.match(/(?:^|[^\d])(3050|3060|4050|4060|4070|4080|4090|5050|5060|5070|5080|5090)\s*(ti)?(?!\d)/);
+  if(m) return m[1]+(m[2]?'TI':'');
+  if(/gtx\s*1650|\bmx\s*\d{3}/.test(f)) return '1650';
+  return null;
+}
+function integrated(raw){
+  return /intel\s*(uhd|iris|arc\s*graphics)|radeon\s*(graphics|\d{3}m)|integr|beepitett\s*grafik|nincs\s*(kulon\s*)?videokartya|csak\s*(intel|amd)\s*grafik/.test(fold(raw));
+}
+function extras(raw){
+  const f = fold(raw), out = [];
+  let m = f.match(/(\d{1,2})\s*gb\s*(ram|memoria|ddr)/) || f.match(/(?:ram|memoria)\D{0,14}(\d{1,2})\s*gb/);
+  if(m){const g=+m[1]; if(g<16) out.push(['bad',g+' GB RAM kevés. Legalább 16 GB kell, ez kizáró ok.']); else out.push(['good',g+' GB RAM: rendben.']);}
+  m = f.match(/(\d{3,4})\s*gb\s*(ssd|tarhely|hattertar)/) || f.match(/(?:ssd|tarhely)\D{0,12}(\d{3,4})\s*gb/);
+  if(m){const g=+m[1]; if(g<500) out.push(['bad',g+' GB tárhely kevés. Legalább 512 GB kell.']); else out.push(['good',g+' GB tárhely: rendben.']);}
+  if(/(\d)\s*tb/.test(f)) out.push(['good','1 TB vagy több tárhely: nagyon jó.']);
+  m = f.match(/(\d{2,3})\s*hz/);
+  if(m){const h=+m[1]; if(h<120) out.push(['bad',h+' Hz-es kijelző lassú játékhoz. 144 Hz vagy több a jó.']); else out.push(['good',h+' Hz-es kijelző: jó.']);}
+  if(/\b(i3|celeron|pentium|athlon|n100|n150|n200|ryzen\s*3)\b/.test(f)) out.push(['bad','Gyenge processzor. Ez nem gamer gép.']);
+  m = f.match(/tgp\D{0,8}(\d{2,3})/) || f.match(/(\d{2,3})\s*w(att)?\S*\s+(a\s+)?(tgp|videokartya|gpu)/) || f.match(/(?:videokartya|gpu)\D{0,20}(\d{2,3})\s*w(?!\S*\s+(a\s+)?tolto)/);
+  if(m){const w=+m[1]; if(w<80) out.push(['bad',w+' W-os videókártya: le van fojtva, sokkal lassabb. Legalább 100 W a jó.']); else if(w<100) out.push(['bad',w+' W-os videókártya: kicsit visszafogott. 100 W vagy több a legjobb.']); else out.push(['good',w+' W-os videókártya: teljes erő, jó.']);}
+  m = f.match(/(\d{2,3})\s*w(att)?\S*\s*(-os\s*)?tolto/) || f.match(/tolto\D{0,10}(\d{2,3})\s*w/);
+  if(m){const w=+m[1]; if(w<=150) out.push(['bad',w+' W-os töltő: a videókártya kevés áramot kap. Legalább kb. 200 W kell.']); else if(w<200) out.push(['bad',w+' W-os töltő: a videókártya kicsit visszafogott.']); else out.push(['good',w+' W-os töltő: a videókártya teljes erővel megy.']);}
+  return out;
+}
+
+function analyze(raw){
+  const C = compact(raw);
+  if(!C) return null;
+  const gpu = detectGpu(raw);
+  const ex = extras(raw);
+  let item = null;
+  const keys = CAT.flatMap(c=>c.keys.map(k=>[k,c])).sort((a,b)=>b[0].length-a[0].length);
+  for(const [k,c] of keys){ if(C.includes(k)){ item=c; break; } }
+  if(item) return {kind:'item',item,gpu,ex};
+  let pg = null, src = '';
+  let m = C.match(/B\d{2}(UC|VE|VF|VG|WE|WF|WG|WH)/) || C.match(/C2(WE|WF|WG)/);
+  if(m){ pg = PAT_MSI[m[1]]; src='MSI'; }
+  m = C.match(/F[XA]\d{3}[JU]([HMP])/);
+  if(!pg && m){ pg = PAT_ASUS[m[1]]; src='Asus'; }
+  if(pg && !gpu){ const gi = gpuInfo(pg); if(gi) return {kind:'gpu',gpu:pg,gi,ex,guess:src}; }
+  const fam = FAM.find(f=>f.test(C));
+  if(fam && fam.opts){
+    if(gpu){
+      const hit = fam.opts.map(id=>BY[id]).filter(c=>c.gpu.replace(/\D/g,'')===gpu.replace(/\D/g,''));
+      if(hit.length===1) return {kind:'item',item:hit[0],gpu,ex,viaGpu:true};
+      const gi = gpuInfo(gpu);
+      if(gi) return {kind:'gpu',gpu,gi,ex,famText:fam.text};
+    }
+    return {kind:'fam',fam,ex};
+  }
+  if(fam && fam.v && (!gpu || fam.force)) return {kind:'cls',v:fam.v,text:fam.text,ex};
+  if(gpu){
+    const gi = gpuInfo(gpu);
+    if(gi) return {kind:'gpu',gpu,gi,ex};
+  }
+  if(integrated(raw)) return {kind:'cls',v:'nogamer',text:'Ha nincs benne külön RTX videókártya, csak beépített grafika, akkor ez nem játékra való gép.',ex};
+  if(fam && fam.v) return {kind:'cls',v:fam.v,text:fam.text,ex};
+  if(ex.length) return {kind:'ex',ex};
+  return {kind:'none'};
+}
+
+function adjust(v,ex){
+  const t = ex.filter(e=>e[0]==='bad').map(e=>e[1]).join(' ');
+  if(!t || v==='no' || v==='nogamer') return v;
+  if(/kizáró|Gyenge processzor|le van fojtva|kevés áramot/.test(t)) return 'no';
+  const down = {top:'good',good:'ok',ok:'weak',weak:'weak',pricey:'pricey',ask:'ask',unknown:'unknown'};
+  if(/visszafogott|tárhely kevés|lassú játékhoz/.test(t)) v = down[v];
+  if(/drágább, mint a LOQ/.test(t)) v = (v==='top'||v==='good') ? 'pricey' : (v==='ask'||v==='unknown') ? v : 'no';
+  return v;
+}
+function specs(c){
+  const rows = [['Videókártya',c.gpu],['Processzor',c.cpu],['Memória (RAM)',c.ram],['Tárhely',c.ssd],['Kijelző',c.scr],['Súly',c.kg],['Töltő, watt',c.pw],['Garancia',c.war]].filter(r=>r[1]);
+  return '<dl class="specs">'+rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>';
+}
+function priceRow(c){
+  const d = c.price-BUDGET;
+  if(!d) return '';
+  return '<div class="price">'+(d>0 ? '<span class="diff up">A webshopban drágább volt, mint a LOQ 15IRX10</span>' : '<span class="diff down">A webshopban nem volt drágább a LOQ 15IRX10-nél</span>')+'</div>';
+}
+function exList(ex){
+  return ex.length ? '<ul class="asks">'+ex.map(e=>'<li style="border-color:'+(e[0]==='bad'?'rgba(255,77,109,.45)':'rgba(74,222,128,.4)')+'">'+esc(e[1])+'</li>').join('')+'</ul>' : '';
+}
+function card(v,sub,body){
+  return '<div class="glass verdict" style="--vc:'+VC[v]+'"><div class="vtop"><div class="vicon">'+ICON[VICON[v]]+'</div><div><p class="vhead">'+esc(HEAD[v])+'</p>'+(sub?'<p class="vsub">'+sub+'</p>':'')+'</div></div>'+body+
+   '<div class="row"><button class="ghost" type="button" data-send><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Elküldöm a fiamnak</button><a class="ghost" href="#kerdezz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Kérdezek</a></div></div>';
+}
+function itemCard(c,r){
+  let body = '<p class="vbody"><b>'+esc(c.name)+'</b> · '+esc(c.part)+'<br>'+esc(c.why)+'</p>';
+  if(c.watch) body += '<div class="warnbox'+(c.red?'':' soft')+'">'+esc(c.watch)+'</div>';
+  if(r && r.gpu){
+    const want = c.gpu.replace(/\D/g,''), said = r.gpu.replace(/\D/g,'');
+    if(want!==said) body += '<div class="warnbox">Figyelem! Te RTX '+esc(r.gpu)+'-t írtál, de a Telekom adatai szerint ebben '+esc(c.gpu)+' van. Kérd meg az eladót, hogy mutassa meg a gép adatlapján.</div>';
+  }
+  body += specs(c)+priceRow(c)+exList(r?r.ex:[]);
+  const asks = c.trap ? ['Kérdezd meg: „Van a 83JG004VHV-ből? Abban RTX 5060 van.”','Ha nincs, kérdezd: „Van Lenovo LOQ 15IRX10, RTX 5060-nal?”'] : c.part.includes(',') ? ['Kérdezd meg: „Mennyi benne a RAM, és hány wattos töltő jár hozzá?”','Kérdezd meg: „Raktáron van, el tudom ma vinni?”'] : c.v==='top'||c.v==='ok' ? ['Kérdezd meg: „Ez pontosan a '+c.part+'?”','Kérdezd meg: „Raktáron van, el tudom ma vinni?”'] : ['Kérdezd meg: „Van Lenovo LOQ 15IRX10, RTX 5060-nal?”'];
+  body += '<ul class="asks">'+asks.map(a=>'<li><b>Következő lépés</b>'+esc(a)+'</li>').join('')+'</ul>';
+  const sub = c.rank ? 'A top 5-ből a '+c.rank+'. helyezett' : c.bonus ? 'Bónusz, ha van készleten' : (r&&r.viaGpu ? 'A videókártya alapján ezt a változatot találtam' : 'Telekom kínálat, 2026. december');
+  const fv = r ? adjust(c.v,r.ex) : c.v;
+  if(fv!==c.v) body = '<div class="warnbox">Amit beírtál, az rontja az ítéletet. Nézd meg lent a piros sorokat.</div>'+body;
+  return card(fv,esc(sub),body);
+}
+function optList(ids){
+  return '<div class="opts">'+ids.map(id=>{const c=BY[id];return '<button type="button" class="opt" data-pick="'+id+'"><b>'+esc(c.name)+'</b><span class="pill" style="--pc:'+VC[c.v]+'">'+esc(PILL[c.v])+'</span><small>'+esc(c.part)+' · '+esc(c.gpu)+'</small></button>';}).join('')+'</div>';
+}
+let last = {q:'',head:'',sum:''};
+function render(raw){
+  const box = document.getElementById('res');
+  const r = analyze(raw);
+  if(!r){ box.innerHTML=''; return; }
+  let html='';
+  if(r.kind==='item'){ html=itemCard(r.item,r); last.head=HEAD[adjust(r.item.v,r.ex)]; last.sum=r.item.name+' ('+r.item.part+', '+r.item.gpu+')'; }
+  else if(r.kind==='fam'){ html=card('ask','Több változat létezik','<p class="vbody">'+esc(r.fam.text)+'</p><div class="warnbox soft">Kérdezd meg: „Mi a pontos cikkszáma, és milyen videókártya van benne?” Aztán koppints a megfelelőre:</div>'+optList(r.fam.opts)+exList(r.ex)); last.head=HEAD.ask; last.sum=r.fam.text; }
+  else if(r.kind==='gpu'){
+    const v=adjust(r.gi.v,r.ex); let b='<p class="vbody">'+esc(r.gi.text)+'</p>';
+    if(r.famText) b+='<div class="warnbox soft">'+esc(r.famText)+'</div>';
+    if(r.guess) b+='<div class="warnbox soft">Ezt a típuskódból következtettem ki ('+esc(r.guess)+' jelölés). Kérdezd meg biztosra: „Ugye RTX '+esc(r.gpu)+' van benne?” Ez a pontos gép most nem szerepel a Telekom webshop listájában.</div>';
+    b+='<ul class="asks"><li><b>Ezt még ellenőrizd</b>Legalább 16 GB RAM, legalább 512 GB tárhely, 144 Hz-es kijelző, és ne legyen drágább, mint a LOQ 15IRX10.</li></ul>'+exList(r.ex);
+    html=card(v,'RTX '+esc(r.gpu.replace('TI',' Ti')),b); last.head=HEAD[v]; last.sum='RTX '+r.gpu;
+  }
+  else if(r.kind==='cls'){ r.v=adjust(r.v,r.ex); html=card(r.v,'',('<p class="vbody">'+esc(r.text)+'</p>')+exList(r.ex)); last.head=HEAD[r.v]; last.sum=r.text; }
+  else if(r.kind==='ex'){ const bad=r.ex.some(e=>e[0]==='bad'); html=card(bad?'weak':'ask','',(bad?'<p class="vbody">Ebben van gyenge pont.</p>':'<p class="vbody">Ez rendben, de a legfontosabb még hiányzik: a videókártya.</p>')+exList(r.ex)+'<div class="warnbox soft">Kérdezd meg: „Milyen videókártya van benne?”</div>'); last.head=bad?HEAD.weak:HEAD.ask; last.sum=r.ex.map(e=>e[1]).join(' '); }
+  else { html=card('unknown','','<p class="vbody">Nem találtam ilyet. Lehet, hogy olyan gép, ami a webshopban nincs. Kérdezd végig az eladót, és megmondom, mennyire jó.</p><div class="row"><a class="btn" href="#kerdesek">Kikérdezem lépésről lépésre</a></div>'); last.head=HEAD.unknown; last.sum=''; }
+  last.q=raw;
+  box.innerHTML=html;
+  box.firstElementChild.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200);}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Kimásolva');return true}catch(e){toast('Nem sikerült másolni');return false}}
+async function send(text){
+  if(navigator.share){ try{ await navigator.share({text}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+  if(await copy(text)) toast('Kimásolva, illeszd be az üzenetbe');
+}
+function sonText(){
+  return 'Szia! A Telekomban vagyok. Ezt mutatták: '+last.q.trim()+'\nA laptopsegéd szerint: '+last.head+(last.sum?' – '+last.sum:'')+'\nMit gondolsz?';
+}
+
+const ladder = document.getElementById('ladder');
+ladder.innerHTML = GPUS.map((g,i)=>'<div class="lrow"><span>'+g.g+'</span><div class="track"><div class="fill" style="--w:'+g.w+'%;--pc:'+VC[g.v]+';--d:'+(i*90)+'ms"></div><em>'+g.tag+'</em></div></div>').join('');
+
+const QUICK = ['RTX 5060','RTX 5050','RTX 3050','LOQ 15IRX10','83JG004WHV','Asus TUF F16'];
+document.getElementById('quick').innerHTML = QUICK.map(q=>'<button type="button" class="chip" data-q="'+esc(q)+'">'+esc(q)+'</button>').join('');
+
+const top = CAT.filter(c=>c.rank).sort((a,b)=>a.rank-b.rank);
+const bonus = CAT.filter(c=>c.bonus);
+document.getElementById('toplist').innerHTML = top.concat(bonus).map(c=>'<div class="glass rank'+(c.v==='ok'?' b':'')+'"><div class="num">'+(c.rank||'+')+'</div><div><h3 style="margin:2px 0 0">'+esc(c.name)+'</h3><span class="pill" style="--pc:'+VC[c.v]+';display:inline-block;margin-top:8px">'+esc(c.gpu)+' · '+esc(c.bonus?'Ha van készleten':PILL[c.v])+'</span><br><button type="button" class="code" data-copy="'+esc(c.part)+'" aria-label="Cikkszám másolása">'+esc(c.part)+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button><p class="why">'+esc(c.why)+'</p>'+(c.watch?'<div class="watch'+(c.red?' red':'')+'">'+esc(c.watch)+'</div>':'')+specs(c)+'</div></div>').join('');
+const mini = list => list.map(c=>'<div><b>'+esc(c.name)+'</b><span class="pill" style="--pc:'+VC[c.v]+'">'+esc(c.gpu)+'</span><small>'+esc(c.part)+' · '+esc(c.why)+'</small></div>').join('');
+document.getElementById('pricey').innerHTML = mini(CAT.filter(c=>c.v==='pricey'));
+document.getElementById('better').innerHTML = mini(CAT.filter(c=>c.better));
+document.getElementById('avoid').innerHTML = mini(CAT.filter(c=>(c.v==='no'||c.v==='weak'||c.trap)));
+
+const WZ = [
+ {id:'name',say:'„Mi a pontos neve vagy cikkszáma ennek a gépnek?”',help:'Az árcédulán vagy a doboz oldalán van. Ha nem tudod, ugord át.',type:'text',ph:'pl. Lenovo LOQ 15IRX10 vagy 83JE01JUHV'},
+ {id:'gpu',say:'„Milyen videókártya van benne? Pontosan melyik RTX?”',help:'Ez a legfontosabb kérdés. Ha nem tudja, kérd meg, hogy nézze meg a gép adatlapján.',opts:[['5070','RTX 5070'],['5060','RTX 5060'],['4060','RTX 4060'],['5050','RTX 5050'],['4050','RTX 4050'],['3050','RTX 3050'],['int','Nincs külön, csak Intel vagy AMD grafika'],['?','Nem tudja']],other:true},
+ {id:'gpuw',say:'„Hány wattos a videókártya? Mennyi a TGP-je?”',help:'Ugyanaz a videókártya kevés árammal sokkal lassabb. Ha az eladó nem tudja, nézd meg a töltőn, hány W (watt) van ráírva.',opts:[['hi','100 W vagy több (vagy a töltő 200 W fölött)'],['mid','80–99 W (vagy a töltő 170–200 W)'],['lo','80 W alatt (vagy a töltő 150 W vagy kisebb)'],['?','Nem tudja']],other:true},
+ {id:'cpu',say:'„Milyen processzor van benne?”',help:'Elég az eleje: i5, i7, Ryzen 5, Ryzen 7, Core 5, Core 7…',opts:[['hi','i7, i9, Ryzen 7, Ryzen 9, Core 7 vagy Ultra 7'],['mid','i5, Ryzen 5, Core 5 vagy Ultra 5'],['lo','i3, Ryzen 3, Celeron vagy Pentium'],['?','Nem tudja']],other:true},
+ {id:'ram',say:'„Mennyi benne a memória, vagyis a RAM?”',opts:[['8','8 GB'],['12','12 GB'],['16','16 GB'],['24','24 GB'],['32','32 GB vagy több'],['?','Nem tudja']]},
+ {id:'ssd',say:'„Mekkora a tárhely, az SSD?”',opts:[['256','256 GB'],['512','512 GB'],['1000','1 TB'],['2000','2 TB vagy több'],['?','Nem tudja']]},
+ {id:'hz',say:'„Hány hertzes a kijelző?”',opts:[['60','60 Hz'],['120','120 Hz'],['144','144 Hz'],['165','165 Hz vagy több'],['?','Nem tudja']]},
+ {id:'war',say:'„Hány év garancia jár hozzá?”',opts:[['1','1 év'],['2','2 év'],['3','3 év'],['?','Nem tudja']]}
+];
+const GS = {'5090':100,'5080':100,'5070TI':100,'5070':100,'4090':100,'4080':100,'4070':92,'5060':95,'4060':82,'5050':68,'4050':48,'3060':42,'3050':22,'2050':10,'1650':10,'int':0};
+const SC = {gpuw:{hi:100,mid:88,lo:60},cpu:{hi:100,mid:80,lo:20},ram:{'8':10,'12':30,'16':100,'24':100,'32':100},ssd:{'256':40,'512':85,'1000':100,'2000':100},hz:{'60':35,'120':80,'144':100,'165':100},war:{'1':60,'2':80,'3':100}};
+const WT = {gpu:.5,gpuw:.1,cpu:.14,ram:.12,ssd:.06,hz:.05,war:.03};
+const WKEY = 'lsg-wiz';
+let W = {i:0,a:{}};
+try{ const s = JSON.parse(localStorage.getItem(WKEY)||'null'); if(s&&s.a) W = s; }catch(e){}
+const saveW = () => { try{ localStorage.setItem(WKEY,JSON.stringify(W)); }catch(e){} };
+const wstep = document.getElementById('wstep'), bar = document.getElementById('bar'), whead = document.getElementById('wizhead');
+function parseCpu(t){
+  const f = fold(t);
+  if(/\b(i9|i7|ryzen\s*(ai\s*)?[79]|core\s*(ultra\s*)?[79]|ultra\s*[79])\b/.test(f)) return 'hi';
+  if(/\b(i5|ryzen\s*(ai\s*)?5|core\s*(ultra\s*)?5|ultra\s*5)\b/.test(f)) return 'mid';
+  if(/\b(i3|ryzen\s*3|celeron|pentium|athlon|n100|n150|n200)\b/.test(f)) return 'lo';
+  return null;
+}
+function drawW(){
+  const i = W.i;
+  bar.style.width = Math.round(Math.min(i,WZ.length)/WZ.length*100)+'%';
+  whead.classList.toggle('hidden', i>0);
+  if(i>=WZ.length){ drawResult(); return; }
+  const s = WZ[i], cur = W.a[s.id];
+  let h = '<p class="qnum">'+(i+1)+'. kérdés a '+WZ.length+'-ből</p><p class="read">Olvasd fel neki:</p><p class="say big">'+esc(s.say)+'</p>'+(s.help?'<p class="hint" style="margin-top:6px">'+esc(s.help)+'</p>':'');
+  if(s.opts){
+    h += '<div class="wopts">'+s.opts.map(o=>'<button type="button" class="wopt'+(cur&&cur.v===o[0]?' sel':'')+'" data-wa="'+o[0]+'">'+esc(o[1])+'</button>').join('')+'</div>';
+    if(s.other) h += '<div class="other"><label class="big" for="wo">Más, beírom:</label><div class="irow"><input type="text" id="wo" placeholder="pl. '+({gpu:'RTX 4070',gpuw:'115 W',cpu:'Ryzen 7 250'}[s.id])+'" value="'+esc(cur&&cur.raw||'')+'"><button type="button" class="ghost" data-wother>Kész</button></div></div>';
+  } else if(s.type==='text'){
+    h += '<input type="text" id="wt" style="margin-top:14px" placeholder="'+esc(s.ph)+'" value="'+esc(cur&&cur.l||'')+'" autocapitalize="characters" spellcheck="false"><div class="row"><button type="button" class="btn" data-wtext>Tovább</button><button type="button" class="ghost" data-wskip>Nem tudom, kihagyom</button></div>';
+  }
+  h += '<div class="row wnav">'+(i>0?'<button type="button" class="ghost" data-wback><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Vissza</button>':'')+'<button type="button" class="ghost" data-wreset>Új gép, előről</button></div>';
+  wstep.innerHTML = '<div class="wcard">'+h+'</div>';
+}
+function setA(id,val){ W.a[id]=val; W.i++; saveW(); drawW(); document.getElementById('wiz').scrollIntoView({block:'start'}); }
+function lvl(n){ return n>=90?'good':n>=65?'mid':'bad'; }
+function evalW(){
+  const a = W.a, rows = [], notes = [];
+  let known = null;
+  if(a.name&&a.name.l){ const r = analyze(a.name.l); if(r&&r.kind==='item') known = r.item; }
+  let g = a.gpu&&a.gpu.v!=='?' ? a.gpu.v : (known ? known.gpu.replace(/\D/g,'') : '?');
+  let sum=0, wsum=0;
+  let unk = 0;
+  const add = (k,s) => { if(s==null){ unk++; s = 60; } sum += WT[k]*s; wsum += WT[k]; };
+  const ess = a.name&&a.name.l&&/essential/i.test(a.name.l);
+  if(ess) notes.push(['bad','Ez „LOQ Essentials”: a lefojtott, olcsóbb LOQ. Ugyanaz a videókártya benne sokkal lassabb. Nem ugyanaz, mint a LOQ 15IRX10.']);
+  const gs = g!=='?' ? GS[g] : null;
+  if(gs!=null) add('gpu', ess||(a.gpuw&&a.gpuw.v==='lo') ? Math.round(gs*.7) : gs);
+  rows.push(['Videókártya', g==='?'?'Nem tudja':g==='int'?'Csak beépített grafika':'RTX '+g.replace('TI',' Ti'), gs==null?'ask':lvl(gs)]);
+  for(const [k,lab] of [['gpuw','Videókártya ereje (watt)'],['cpu','Processzor'],['ram','Memória (RAM)'],['ssd','Tárhely'],['hz','Kijelző'],['war','Garancia']]){
+    const x = a[k]; const s = x&&x.v!=='?' ? SC[k][x.v] : null; if(!(k==='gpuw'&&ess)) add(k,s);
+    rows.push([lab, x?x.l:'Nem tudja', s==null?'ask':lvl(s)]);
+  }
+  const score = wsum ? Math.round(sum/wsum) : 0;
+  if(unk>=3) notes.push(['ask','Sok kérdésre nem tudott választ, ezért a pontszám csak becslés. Ami a legfontosabb: a videókártya és a watt.']);
+  let v;
+  const down = {top:'good',good:'ok',ok:'weak',weak:'weak'};
+  if(g==='?') v='ask';
+  else if(g==='int') v='nogamer';
+  else if(gs<40 || (a.cpu&&a.cpu.v==='lo') || (a.ram&&(a.ram.v==='8'||a.ram.v==='12'))) v='no';
+  else {
+    v = gs>=92?'top':gs>=82?'good':gs>=65?'ok':'weak';
+    if((a.gpuw&&a.gpuw.v==='lo')||ess) v=down[down[v]];
+    else if(a.gpuw&&a.gpuw.v==='mid') v=down[v];
+    if((a.ssd&&a.ssd.v==='256')||(a.hz&&a.hz.v==='60')) v=down[v];
+  }
+  if(g==='?') notes.push(['bad','A videókártyát mindenképp tudni kell. Kérd meg az eladót, hogy nézze meg a gép adatlapján.']);
+  if(gs!=null && gs<92) notes.push(['ask','Kérdezd meg az eladót: „Ez olcsóbb, mint a Lenovo LOQ 15IRX10?” Ha nem olcsóbb, inkább a LOQ-ot kérd, abban RTX 5060 van.']);
+  if(gs!=null && gs>=92 && !ess && !(a.gpuw&&a.gpuw.v==='lo')) notes.push(['good','Ugyanolyan erős videókártya, mint a kedvencben. Csak arra figyelj, hogy ne legyen drágább, mint a LOQ 15IRX10.']);
+  if(a.ram&&(a.ram.v==='8'||a.ram.v==='12')) notes.push(['bad',a.ram.l+' RAM kevés. Legalább 16 GB kell, ez kizáró ok.']);
+  if(a.cpu&&a.cpu.v==='lo') notes.push(['bad','Gyenge processzor (i3, Ryzen 3, Celeron). Ez kizáró ok.']);
+  if(a.cpu&&a.cpu.v==='mid') notes.push(['ask','Közepes processzor: játékra még jó, de egy i7, Ryzen 7 vagy Core 7 jobb.']);
+  if(a.gpuw&&a.gpuw.v==='lo') notes.push(['bad','A videókártya kevés áramot kap, ezért sokkal lassabb, mint amit a neve ígér. Vékony gépeknél gyakori.']);
+  if(a.gpuw&&a.gpuw.v==='mid') notes.push(['ask','A videókártya kicsit visszafogott. A Lenovo LOQ gépekben 100–115 W-os, 245 W-os töltővel.']);
+  if(a.gpuw&&a.gpuw.v==='?') notes.push(['ask','Nézd meg a töltőt: ha 200 W fölött van ráírva, a videókártya teljes erővel megy.']);
+  if(a.ssd&&a.ssd.v==='256') notes.push(['bad','256 GB tárhely kevés.']);
+  if(a.hz&&a.hz.v==='60') notes.push(['bad','A 60 Hz-es kijelző lassú játékhoz.']);
+  return {v,score,rows,notes,known,g};
+}
+function drawResult(){
+  const r = evalW();
+  const col = VC[r.v];
+  const ring = r.v==='ask' ? '?' : r.score;
+  let h = '<div class="glass verdict" style="--vc:'+col+'"><div class="vtop"><div class="ring" style="--p:0"><b>'+(r.v==='ask'?'?':'0')+'</b><small>'+(r.v==='ask'?'':'/100')+'</small></div><div><p class="vhead">'+esc(HEAD[r.v])+'</p><p class="vsub">'+esc(W.a.name&&W.a.name.l?W.a.name.l:'Ismeretlen gép')+'</p></div></div>';
+  if(r.known) h += '<div class="warnbox soft">Ezt a gépet ismerem: '+esc(r.known.name)+' ('+esc(r.known.part)+', '+esc(r.known.gpu)+'). <button type="button" class="linkbtn" data-pick="'+r.known.id+'" data-go="1">Megnézem</button></div>';
+  h += '<ul class="brk">'+r.rows.map(x=>'<li class="'+x[2]+'"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></li>').join('')+'</ul>';
+  h += r.notes.length ? '<ul class="asks">'+r.notes.map(n=>'<li style="border-color:'+(n[0]==='bad'?'rgba(255,77,109,.45)':n[0]==='good'?'rgba(74,222,128,.4)':'rgba(196,181,253,.45)')+'">'+esc(n[1])+'</li>').join('')+'</ul>' : '';
+  h += '<div class="row"><button class="ghost" type="button" data-send><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Elküldöm a fiamnak</button><button class="ghost" type="button" data-wback>Javítok egy választ</button><button class="ghost" type="button" data-wreset>Új gép, előről</button></div></div>';
+  wstep.innerHTML = h;
+  if(r.v!=='ask'){
+    const rg = wstep.querySelector('.ring'), num = rg.querySelector('b'), t0 = performance.now(), dur = 1300;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>rg.style.setProperty('--p', r.score)));
+    const tick = t => { const k = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-k,3); num.textContent = Math.round(r.score*e); if(k<1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  last.q = (W.a.name&&W.a.name.l?W.a.name.l+', ':'')+r.rows.map(x=>x[0]+': '+x[1]).join(', ');
+  last.head = HEAD[r.v]+(r.v==='ask'?'':' ('+r.score+'/100)');
+  last.sum = '';
+}
+wstep.addEventListener('click',e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  const s = WZ[W.i];
+  if(b.dataset.wa!==undefined){ const o = s.opts.find(x=>x[0]===b.dataset.wa); setA(s.id,{v:o[0],l:o[1]}); }
+  else if(b.hasAttribute('data-wother')){
+    const t = document.getElementById('wo').value.trim(); if(!t) return;
+    let v = null, l = t;
+    if(s.id==='gpu'){ const g = detectGpu(t); v = g && GS[g]!=null ? g : integrated(t) ? 'int' : null; if(g) l='RTX '+g.replace('TI',' Ti'); }
+    else if(s.id==='gpuw'){ const n=+(t.match(/\d{2,3}/)||[0])[0]; v = !n?null : /tolt/.test(fold(t)) ? (n>200?'hi':n>=170?'mid':'lo') : (n>=100?'hi':n>=80?'mid':'lo'); }
+    else v = parseCpu(t);
+    if(!v){ toast('Ezt nem ismerem fel, nézd meg a listát'); return; }
+    setA(s.id,{v,l,raw:t});
+  }
+  else if(b.hasAttribute('data-wtext')){ const t=document.getElementById('wt').value.trim(); setA(s.id, t?{v:'t',l:t}:{v:'?',l:'Nem tudja'}); }
+  else if(b.hasAttribute('data-wskip')){ setA(s.id,{v:'?',l:'Nem tudja'}); }
+  else if(b.hasAttribute('data-wback')){ W.i=Math.max(0,W.i-1); saveW(); drawW(); }
+  else if(b.hasAttribute('data-wreset')){ W={i:0,a:{}}; saveW(); drawW(); }
+});
+wstep.addEventListener('keydown',e=>{ if(e.key!=='Enter') return; const id=e.target.id; const map={wt:'[data-wtext]',wo:'[data-wother]'}; if(map[id]){ e.preventDefault(); wstep.querySelector(map[id]).click(); } });
+drawW();
+
+const FAQ = [
+ {k:['videokartya','grafikus','gpu','rtx'],q:'Mi az a videókártya?',a:'A videókártya rajzolja ki a játékok képét. Ettől függ a legjobban, hogy a gép jó-e játékra. Neve általában „RTX” és egy szám, pl. RTX 5060. Nálunk: 5060 = tökéletes, 5050 = elfogadható, 4050 és 3050 = ne.'},
+ {k:['ram','memoria','8 gb','8gb'],q:'Elég a 8 GB RAM?',a:'Nem. Legalább 16 GB kell. A top 5 gépben mind 16 GB vagy több van.'},
+ {k:['i7','i5','ryzen','processzor','cpu'],q:'Az i7 jobb, mint az i5?',a:'Általában igen, de játékhoz a videókártya sokkal fontosabb. Egy i7-es gép RTX 3050-nel rosszabb, mint egy i5-ös RTX 5060-nal. Mindig a videókártyát nézd először.'},
+ {k:['legion','loq','kulonbseg'],q:'Mi a különbség a LOQ és a Legion között?',a:'A Legion a drágább sorozat: szebb ház, jobb hűtés. De a Telekomnál a Legion 5-ben ugyanaz az RTX 5060 van, mint a LOQ 15IRX10-ben, és drágább. Ezért a LOQ a jobb vétel.'},
+ {k:['hz','hertz','kijelzo','frissites'],q:'Mit jelent a Hz?',a:'Azt, hogy a kép másodpercenként hányszor frissül. Játékhoz 144 Hz vagy több jó, a 60 Hz lassú. A top 5 gép mind 144 Hz vagy több.'},
+ {k:['reszlet','havi','elofizetes','egy osszeg'],q:'Részletre vagy egyben?',a:'Ez a te döntésed. A Telekomnál kamatmentes részlet is van (22 hónap). Az a fontos, hogy a gép ne legyen drágább, mint amennyiért a Lenovo LOQ 15IRX10-et adnák.'},
+ {k:['mas','ajanl','helyette','ugyanolyan','nincs'],q:'Az eladó mást ajánl, mit tegyek?',a:'Kérd el a pontos nevét vagy a cikkszámát, és írd be az Ellenőrzésbe. Ha az app azt mondja, „Ezt ne vedd meg”, akkor ne. Ha nincs a top 5-ből egyik sem, nyugodtan várj, vagy küldd el nekem.'},
+ {k:['macbook','apple','mac'],q:'Jó a MacBook játékra?',a:'Nem. A MacBook nagyon jó gép, de a legtöbb játék nem fut rajta.'},
+ {k:['ssd','tarhely','tb','gb'],q:'Mekkora tárhely kell?',a:'Legalább 512 GB, de az 1 TB még jobb. A 256 GB kevés.'},
+ {k:['garancia','jotallas'],q:'Mennyi garancia kell?',a:'3 év a jó. A Lenovo LOQ gépekhez 3 év helyszíni garancia jár, ez nagyon jó.'},
+ {k:['ar','drag','penz','mennyi','ft','forint'],q:'Mennyi lehet maximum az ára?',a:'Az árat az eladó mondja meg. Kérdezd meg, mennyi a Lenovo LOQ 15IRX10, és ennél drágább gépet ne vegyél, hacsak nem erősebb.'},
+ {k:['wattos','watt','tgp','tolto','lassit','fojt','vekony'],q:'Mit jelent a watt a videókártyánál?',a:'Ugyanaz a videókártya több árammal gyorsabb. Vékony, könnyű gépekben gyakran le van fojtva (pl. 60 W), ilyenkor sokkal lassabb. A jó gépben 100 W körüli vagy több, és a töltőn kb. 200 W fölötti szám van. A Lenovo LOQ 15IRX10 töltője 245 W-os, ez nagyon jó.'},
+ {k:['v','w','83jg','betu'],q:'Mi a V és W betű a kódban?',a:'A Lenovo LOQ 15AHP10-nél a cikkszám vége dönt: 83JG004VHV a jó (RTX 5060), 83JG004WHV a gyengébb (RTX 5050). Csak egy betű a különbség, ezért nézd meg nagyon figyelmesen.'}
+];
+const faqChips = document.getElementById('faqchips');
+faqChips.innerHTML = FAQ.map((f,i)=>'<button type="button" class="chip" data-faq="'+i+'">'+esc(f.q)+'</button>').join('');
+const qa = document.getElementById('qa');
+function localAnswer(text){
+  const f = ' '+fold(text).replace(/[^a-z0-9 ]/g,' ')+' ';
+  let best=null,score=0;
+  for(const x of FAQ){ let s=0; for(const k of x.k){ if(k.length<3 ? f.includes(' '+k+' ') : f.includes(k)) s+=k.length; } if(s>score){score=s;best=x;} }
+  return best;
+}
+let AI = null;
+function answer(text){
+  const t = text.trim(); if(!t) return;
+  const r = analyze(t);
+  let parts = [];
+  if(r && r.kind==='item') parts.push(HEAD[r.item.v]+' '+r.item.name+' ('+r.item.part+'): '+r.item.why);
+  else if(r && r.kind==='gpu') parts.push(HEAD[adjust(r.gi.v,r.ex)]+' '+r.gi.text);
+  else if(r && r.kind==='fam') parts.push(r.fam.text+' Írd be a pontos cikkszámot az Ellenőrzésbe.');
+  else if(r && r.kind==='cls') parts.push(HEAD[adjust(r.v,r.ex)]+' '+r.text);
+  if(r && r.ex && r.ex.length && r.kind!=='item') parts.push(r.ex.map(e=>e[1]).join(' '));
+  const fq = localAnswer(t);
+  if(fq && !(parts.length && r.kind==='item')) parts.push(fq.a);
+  if(!parts.length) parts.push('Erre nincs kész válaszom. Kérdezd meg az eladót, milyen videókártya van a gépben, és írd be az Ellenőrzésbe, vagy küldd el a kérdést a fiadnak.');
+  const id = 'a'+Date.now();
+  const el = document.createElement('div');
+  el.innerHTML = '<div class="ans"><h4>Te kérdezted: '+esc(t)+'</h4><p>'+esc(parts.join('\n\n'))+'</p></div>'+(AI?'<div class="ans ai" id="'+id+'"><h4>Részletesebb válasz</h4><p><span class="spin"></span> Gondolkodom…</p></div>':'')+'<div class="row"><button class="ghost" type="button" data-sendq="'+esc(t)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Elküldöm a fiamnak</button></div>';
+  qa.prepend(el);
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+  if(AI) askAI(t, document.querySelector('#'+id+' p'));
+}
+const CTX = 'Egy édesanyának segítesz, aki a Telekom üzletben személyesen vásárol gamer laptopot a fiának, és nem ért a számítógépekhez. A fiú kedvence: Lenovo LOQ 15IRX10, cikkszám 83JE01JUHV, RTX 5060. Ne javasolj a LOQ 15IRX10-nél drágább gépet. Soha ne írj konkrét árat vagy forintösszeget, az árat az eladó mondja meg. Szabály: a videókártya dönt. RTX 5060 = vedd meg; RTX 5070 = jó, de csak ha nem drágább a keretnél; RTX 4060 = jó, ha olcsóbb; RTX 5050 = B-terv; RTX 4050 = inkább ne; RTX 3050 vagy beépített grafika = ne. Legalább 16 GB RAM, legalább 512 GB SSD, 144 Hz. Csapda: a 83JG004VHV jó (RTX 5060), a 83JG004WHV gyengébb (RTX 5050). Telekom kínálat 2026. december 10-én (név | cikkszám | videókártya | ár a kedvenchez képest | ítélet):\n'+CAT.map(c=>c.name+' | '+c.part+' | '+c.gpu+' | '+(!c.price?'nincs a Telekom webshopban':c.price>BUDGET?'drágább a LOQ 15IRX10-nél':'nem drágább a LOQ 15IRX10-nél')+' | '+(PILL[c.v]||c.v)).join('\n')+'\nVálaszolj magyarul, tegezve, kedvesen, egyszerű szavakkal, legfeljebb 5 rövid mondatban, formázás és felsorolás nélkül. Az első mondat legyen egyértelmű döntés vagy teendő. Ha nem vagy biztos, írd, hogy kérdezze meg a fiát.';
+async function askAI(q,el,img){
+  try{
+    const opts = {modelTier:'default',cache:false,onText:({text})=>{el.textContent=text;}};
+    if(img) opts.images=[img];
+    const r = await AI(CTX+'\n\n'+(img?'Ez egy fotó egy laptop árcéduláról vagy dobozáról. Olvasd le róla a gép nevét, cikkszámát és videókártyáját, és mondd meg, megvegye-e.':'Az anyuka kérdése: '+q), opts);
+    el.textContent = r.text || el.textContent;
+  }catch(e){
+    el.textContent = e&&e.code==='rate_limited' ? 'Most túl sok a kérdés, próbáld újra egy perc múlva.' : 'A részletes válasz most nem érhető el. A fenti válasz ettől még érvényes.';
+  }
+}
+
+function show(){
+  const h = (location.hash||'#ellenorzes').slice(1);
+  const v = ['ellenorzes','top5','kerdesek','kerdezz'].includes(h)?h:'ellenorzes';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  const links = [...document.querySelectorAll('nav a')];
+  links.forEach(a=>{a.classList.toggle('on',a.dataset.v===v); a.setAttribute('aria-current',a.dataset.v===v?'page':'false');});
+  document.getElementById('ind').style.transform = 'translateX(calc('+links.findIndex(a=>a.dataset.v===v)+' * (100% + 4px)))';
+  window.scrollTo(0,0);
+  replay(document.getElementById('v-'+v));
+}
+const RV_SEL = '.view>.glass:not(.verdict), #toplist>.glass, .chip, .wopt, .mini>div, .lrow, .asks li, .brk li, .trap li, .opt, .specs';
+const rvObs = 'IntersectionObserver' in window ? new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); rvObs.unobserve(e.target); } }); },{threshold:.08,rootMargin:'0px 0px -4% 0px'}) : null;
+function armReveal(root){
+  if(!rvObs || document.body.classList.contains('intro')) return;
+  (root||document).querySelectorAll(RV_SEL).forEach(el=>{
+    if(el.dataset.rv) return;
+    el.dataset.rv = '1';
+    const i = Math.min([...el.parentNode.children].indexOf(el), 12);
+    el.style.setProperty('--rd', (i*60)+'ms');
+    el.classList.add('rv');
+    rvObs.observe(el);
+  });
+}
+function replay(view){
+  if(!rvObs || !view || document.body.classList.contains('intro')) return;
+  view.querySelectorAll('.rv.in').forEach(el=>{ el.classList.remove('in'); void el.offsetWidth; rvObs.observe(el); });
+  armReveal(view);
+}
+window.armReveal = () => armReveal(document);
+let rvQueued = false;
+new MutationObserver(()=>{ if(rvQueued) return; rvQueued = true; requestAnimationFrame(()=>{ rvQueued = false; armReveal(document); }); }).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('pointerdown', e=>{
+  const b = e.target.closest('.btn,.chip,.wopt,.opt,.ghost'); if(!b) return;
+  const r = b.getBoundingClientRect(), sp = document.createElement('span');
+  sp.className = 'rip'; sp.style.left = (e.clientX-r.left)+'px'; sp.style.top = (e.clientY-r.top)+'px';
+  b.appendChild(sp); setTimeout(()=>sp.remove(),700);
+});
+addEventListener('hashchange',show); show();
+
+const q = document.getElementById('q');
+try{ const s=localStorage.getItem('lsg-q'); if(s){ q.value=s; } }catch(e){}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); try{localStorage.setItem('lsg-q',q.value)}catch(_){}; render(q.value);});
+q.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); document.getElementById('f').requestSubmit(); } });
+document.getElementById('af').addEventListener('submit',e=>{e.preventDefault(); const a=document.getElementById('aq'); answer(a.value); a.value='';});
+document.getElementById('aq').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); document.getElementById('af').requestSubmit(); } });
+document.addEventListener('click',e=>{
+  const b = e.target.closest('button,[data-send]'); if(!b) return;
+  if(b.dataset.q){ q.value=b.dataset.q; render(b.dataset.q); }
+  else if(b.dataset.pick){ const c=BY[b.dataset.pick]; if(b.dataset.go) location.hash='ellenorzes'; document.getElementById('res').innerHTML=itemCard(c,null); last.head=HEAD[c.v]; last.sum=c.name+' ('+c.part+', '+c.gpu+')'; }
+  else if(b.hasAttribute('data-send')){ send(sonText()); }
+  else if(b.dataset.sendq){ send('Szia! A Telekomban vagyok, és van egy kérdésem: '+b.dataset.sendq); }
+  else if(b.dataset.copy){ copy(b.dataset.copy); }
+  else if(b.dataset.faq){ const f=FAQ[+b.dataset.faq]; answer(f.q); }
+});
+document.getElementById('pic').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0]; if(!f||!AI) return;
+  const box=document.getElementById('res');
+  box.innerHTML='<div class="glass verdict" style="--vc:var(--cyan)"><div class="vtop"><div class="vicon">'+ICON.ask+'</div><div><p class="vhead">Nézem a fotót…</p></div></div><p class="vbody" id="picans"><span class="spin"></span></p></div>';
+  last.q='(fotó az árcéduláról)';
+  askAI('',document.getElementById('picans'),f); e.target.value='';
+});
+
+let installEv = null;
+const instBtn = document.getElementById('install');
+addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); installEv = e; instBtn.classList.remove('hidden'); });
+addEventListener('appinstalled', ()=>{ installEv = null; instBtn.classList.add('hidden'); toast('Kész, ott van a kezdőképernyőn'); });
+instBtn.addEventListener('click', async ()=>{ if(!installEv) return; installEv.prompt(); try{ await installEv.userChoice; }catch(e){} installEv = null; instBtn.classList.add('hidden'); });
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost') && !/claude\.ai|claudeusercontent/.test(location.hostname)){
+  addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+}
+if(window.claude && typeof window.claude.use==='function'){
+  window.claude.use('sample').then(async s=>{
+    if(!s) return; AI=s;
+    try{ const l=await s.limits(); if(l&&l.images) document.getElementById('photo').classList.remove('hidden'); }catch(e){}
+  }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
