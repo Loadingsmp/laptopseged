@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07060b">
+<meta name="color-scheme" content="dark only">
+<script>
+addEventListener('error', function(e){
+  var b = document.getElementById('errbox');
+  if(!b){ b = document.createElement('div'); b.id = 'errbox'; b.setAttribute('style','position:fixed;left:10px;right:10px;top:10px;z-index:99;padding:12px 14px;border-radius:14px;background:#2a0b14;border:1px solid #ff4d6d;color:#ffd5dc;font:600 14px/1.4 system-ui,sans-serif'); (document.body||document.documentElement).appendChild(b); }
+  b.textContent = 'Hiba történt. Küldd el ezt a képet a fiadnak: ' + e.message + ' (' + (e.lineno||'?') + ':' + (e.colno||'?') + ')';
+});
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -232,6 +240,18 @@ body.intro .wrap,body.intro nav{opacity:0}
 @keyframes selPop{50%{transform:scale(1.03)}}
 .rv.in .num{animation:numSpin .9s cubic-bezier(.2,1.4,.3,1) both;animation-delay:calc(var(--rd,0ms) + 200ms)}
 @keyframes numSpin{from{opacity:0;transform:rotate(-90deg) scale(.4)}to{opacity:1;transform:none}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark}}
+@supports not (color:color-mix(in srgb,red 50%,blue)){
+.verdict{border-color:rgba(255,255,255,.28)}
+.vicon{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),var(--vc) 55%)}
+.fill{background:var(--pc)}
+}
+.sheet{position:fixed;inset:0;z-index:60;display:grid;align-items:end;background:rgba(5,4,8,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeIn .3s ease both}
+.sheet>div{margin:0 auto;width:min(600px,100%);max-height:86vh;overflow:auto;padding:22px 20px calc(22px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:linear-gradient(180deg,#1b1424,#0e0b14);border:1px solid var(--line);box-shadow:0 -20px 60px rgba(0,0,0,.5);animation:sheetUp .45s cubic-bezier(.2,1,.3,1) both}
+.sheet ol{margin:12px 0 0;padding-left:22px;display:grid;gap:10px;font-size:17px}
+.sheet .note{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);font-size:15px}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes sheetUp{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){#intro .dots,#intro .pulse{display:none}#intro .field{animation:fieldIn 1.8s cubic-bezier(.2,.8,.2,1) both}body::before,.btn::after,#intro .skip{animation:none}}
 </style>
 </head>
@@ -253,7 +273,7 @@ body.intro .wrap,body.intro nav{opacity:0}
 <header>
   <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#120a10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/><path d="m9 10.5 2 2 4-4"/></svg></div>
   <div style="flex:1"><h1>Laptopsegéd</h1><p>Hogy biztosan a jó gamer laptop legyen</p></div>
-  <button type="button" class="ghost hidden" id="install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Telepítés</button>
+  <button type="button" class="ghost" id="install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Telepítés</button>
 </header>
 
 <section class="view" id="v-ellenorzes">
@@ -355,6 +375,19 @@ body.intro .wrap,body.intro nav{opacity:0}
 </nav>
 <div class="toast" id="toast"></div>
 
+<script>
+function baseShow(){
+  var h = (location.hash||'#ellenorzes').slice(1);
+  var v = ['ellenorzes','top5','kerdesek','kerdezz'].indexOf(h) > -1 ? h : 'ellenorzes';
+  var views = document.querySelectorAll('.view'), links = document.querySelectorAll('nav a'), idx = 0;
+  for(var i=0;i<views.length;i++) views[i].classList.toggle('on', views[i].id==='v-'+v);
+  for(var j=0;j<links.length;j++){ var on = links[j].getAttribute('data-v')===v; links[j].classList.toggle('on', on); if(on) idx = j; }
+  var ind = document.getElementById('ind'); if(ind) ind.style.transform = 'translateX(calc('+idx+' * (100% + 4px)))';
+}
+addEventListener('hashchange', baseShow);
+baseShow();
+setTimeout(function(){ var i = document.getElementById('intro'); if(i){ i.remove(); document.body.classList.remove('intro'); } }, 6000);
+</script>
 <script>
 {
 const intro = document.getElementById('intro');
@@ -826,8 +859,11 @@ function show(){
 }
 const RV_SEL = '.view>.glass:not(.verdict), #toplist>.glass, .chip, .wopt, .mini>div, .lrow, .asks li, .brk li, .trap li, .opt, .specs';
 const rvObs = 'IntersectionObserver' in window ? new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); rvObs.unobserve(e.target); } }); },{threshold:.08,rootMargin:'0px 0px -4% 0px'}) : null;
+let rvSafety = 0;
 function armReveal(root){
   if(!rvObs || document.body.classList.contains('intro')) return;
+  clearTimeout(rvSafety);
+  rvSafety = setTimeout(()=>document.querySelectorAll('.view.on .rv:not(.in), #res .rv:not(.in)').forEach(el=>{ const r = el.getBoundingClientRect(); if(r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }), 1500);
   (root||document).querySelectorAll(RV_SEL).forEach(el=>{
     if(el.dataset.rv) return;
     el.dataset.rv = '1';
@@ -851,6 +887,7 @@ document.addEventListener('pointerdown', e=>{
   sp.className = 'rip'; sp.style.left = (e.clientX-r.left)+'px'; sp.style.top = (e.clientY-r.top)+'px';
   b.appendChild(sp); setTimeout(()=>sp.remove(),700);
 });
+removeEventListener('hashchange', baseShow);
 addEventListener('hashchange',show); show();
 
 const q = document.getElementById('q');
@@ -878,9 +915,36 @@ document.getElementById('pic').addEventListener('change',e=>{
 
 let installEv = null;
 const instBtn = document.getElementById('install');
-addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); installEv = e; instBtn.classList.remove('hidden'); });
-addEventListener('appinstalled', ()=>{ installEv = null; instBtn.classList.add('hidden'); toast('Kész, ott van a kezdőképernyőn'); });
-instBtn.addEventListener('click', async ()=>{ if(!installEv) return; installEv.prompt(); try{ await installEv.userChoice; }catch(e){} installEv = null; instBtn.classList.add('hidden'); });
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if(standalone || /claude\.ai|claudeusercontent/.test(location.hostname)) instBtn.classList.add('hidden');
+addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); installEv = e; });
+addEventListener('appinstalled', ()=>{ installEv = null; instBtn.classList.add('hidden'); toast('Kész! Az alkalmazások között „Laptopsegéd” néven találod'); });
+function installHelp(){
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const inApp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|Viber/.test(ua);
+  let title = 'Így teszed ki a kezdőképernyőre', steps = [], note = '';
+  if(inApp){
+    steps = ['Ezt az oldalt most egy üzenetküldő app nyitotta meg, innen nem lehet telepíteni.', ios ? 'Nyomd meg a jobb felső „…” vagy a megosztás gombot.' : 'Nyomd meg a jobb felső ⋮ gombot.', ios ? 'Válaszd: „Megnyitás Safariban”.' : 'Válaszd: „Megnyitás Chrome-ban” vagy „Megnyitás böngészőben”.', 'Ott nyomd meg újra a Telepítés gombot.'];
+  } else if(ios){
+    steps = ['Nyomd meg alul (vagy felül) a megosztás gombot: egy négyzet, belőle felfelé mutató nyíllal.', 'Görgess lejjebb, és válaszd: „Főképernyőhöz adás”.', 'Jobb felül nyomd meg: „Hozzáadás”.', 'Kész: a Laptopsegéd ikonja ott lesz a többi app között.'];
+    note = 'iPhone-on ez Safariban működik a legbiztosabban.';
+  } else if(/SamsungBrowser/.test(ua)){
+    steps = ['Nyomd meg alul a ☰ (három vonal) gombot.', 'Válaszd: „Oldal hozzáadása” / „Hozzáadás ide”.', 'Válaszd: „Kezdőképernyő”, majd „Hozzáadás”.'];
+  } else {
+    steps = ['Nyomd meg jobb felül a ⋮ (három pötty) gombot.', 'Válaszd: „Alkalmazás telepítése” vagy „Hozzáadás a kezdőképernyőhöz”.', 'Nyomd meg: „Telepítés” vagy „Hozzáadás”.', 'Ha utána nem látod a kezdőképernyőn, húzd felfelé az ujjad az alkalmazások listájához: ott lesz „Laptopsegéd” néven.'];
+    note = 'Xiaomi, Redmi vagy POCO telefonon a Chrome-nak külön engedély kell, különben nem történik semmi: Beállítások → Alkalmazások → Chrome → Egyéb engedélyek → „Kezdőképernyő-parancsikonok” → Engedélyezés. Utána próbáld újra.';
+  }
+  const sh = document.createElement('div');
+  sh.className = 'sheet';
+  sh.innerHTML = '<div role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><h3>'+esc(title)+'</h3><ol>'+steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'+(note?'<p class="note">'+esc(note)+'</p>':'')+'<button type="button" class="btn full" data-close>Értem</button></div>';
+  sh.addEventListener('click', e=>{ if(e.target===sh || e.target.closest('[data-close]')) sh.remove(); });
+  document.body.appendChild(sh);
+}
+instBtn.addEventListener('click', async ()=>{
+  if(installEv){ const ev = installEv; installEv = null; ev.prompt(); try{ const c = await ev.userChoice; if(c && c.outcome==='accepted'){ instBtn.classList.add('hidden'); return; } }catch(e){} return; }
+  installHelp();
+});
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost') && !/claude\.ai|claudeusercontent/.test(location.hostname)){
   addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
 }
