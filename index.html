@@ -51,7 +51,7 @@ textarea,input[type=text]{width:100%;font:500 19px/1.4 Inter,sans-serif;color:va
 textarea{min-height:84px}
 textarea:focus,input[type=text]:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(57,208,255,.18)}
 textarea::placeholder{color:var(--dim)}
-.btn{appearance:none;border:0;cursor:pointer;font:700 18px/1 Inter,sans-serif;color:#120a10;min-height:56px;padding:0 22px;border-radius:16px;background:linear-gradient(100deg,var(--warm),var(--hot) 55%,#b46bff);box-shadow:0 10px 30px rgba(255,61,127,.35),inset 0 1px 0 rgba(255,255,255,.5);display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,filter .2s}
+.btn{text-decoration:none;appearance:none;border:0;cursor:pointer;font:700 18px/1 Inter,sans-serif;color:#120a10;min-height:56px;padding:0 22px;border-radius:16px;background:linear-gradient(100deg,var(--warm),var(--hot) 55%,#b46bff);box-shadow:0 10px 30px rgba(255,61,127,.35),inset 0 1px 0 rgba(255,255,255,.5);display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,filter .2s}
 .btn:active{transform:scale(.97)}
 .btn:focus-visible,.chip:focus-visible,.ghost:focus-visible,nav a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 .btn.full{width:100%;margin-top:12px}
@@ -931,7 +931,7 @@ function installHelp(){
   }
   const sh = document.createElement('div');
   sh.className = 'sheet';
-  sh.innerHTML = '<div role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><h3>'+esc(title)+'</h3><ol>'+steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'+(note?'<p class="note">'+esc(note)+'</p>':'')+'<button type="button" class="btn full" data-close>Értem</button></div>';
+  sh.innerHTML = '<div role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><h3>'+esc(title)+'</h3><ol>'+steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'+(note?'<p class="note">'+esc(note)+'</p>':'')+(!ios && !inApp ? '<h3 style="margin-top:22px">Ha így sem megy: töltsd le az appot</h3><ol><li>Koppints a lenti gombra, és várd meg, amíg letölt.</li><li>Nyisd meg a letöltött „Laptopseged.apk” fájlt.</li><li>Ha a telefon engedélyt kér az ismeretlen forrásból való telepítéshez, kapcsold be, majd lépj vissza.</li><li>Nyomd meg: „Telepítés”. Ha a Play Protect figyelmeztet, válaszd: „Telepítés mindenképp”, mert ez a fiad saját appja.</li></ol><a class="btn full" href="https://github.com/Loadingsmp/laptopseged/releases/latest/download/Laptopseged.apk">Android alkalmazás letöltése</a>' : '')+'<button type="button" class="ghost full" data-close style="width:100%;margin-top:12px;justify-content:center">Bezárás</button></div>';
   sh.addEventListener('click', e=>{ if(e.target===sh || e.target.closest('[data-close]')) sh.remove(); });
   document.body.appendChild(sh);
 }
